@@ -1,0 +1,16 @@
+digraph E {
+  graph [rankdir=LR, fontname="Lato", fontsize=13, pad=0.25, nodesep=0.45, ranksep=0.7, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#334155", fontname="Lato", fontsize=12, penwidth=1.3, margin="0.18,0.08"];
+  edge [fontname="Lato", fontsize=10, color="#334155", arrowsize=0.7];
+  subgraph cluster_g { label="Estado global do controlador"; labeljust=l; style="rounded,filled"; fillcolor="#e9f6ee"; color="#4d9a6a"; fontcolor="#21613a";
+    BOOT [label="BOOT\nsaídas desligadas"]; ST [label="SELF_TEST\nsensores · config · NVS"]; RDY [label="READY\ncontrole ativo", penwidth=2.2];
+    MNT [label="MAINTENANCE\ncalibração · pot. manual"]; FLT [label="FAULT\nsaídas seguras", fillcolor="#fdecea", color="#b85450"];
+    BOOT -> ST [label="hardware ok"]; ST -> RDY [label="autoteste ok"]; ST -> FLT [label="config/NVS\ncorrompida"];
+    RDY -> MNT [label="comando SCADA\nou botão no boot"]; MNT -> RDY [label="sair ou 10 min\nsem interação"]; RDY -> FLT [label="falha\nimpeditiva"]; FLT -> ST [label="ACK + causa\nremovida"];
+  }
+  subgraph cluster_b { label="Bomba (modo AUTO)"; labeljust=l; style="rounded,filled"; fillcolor="#eaf3fb"; color="#4f86b8"; fontcolor="#1f4e79";
+    IDLE [label="IDLE"]; DOS [label="DOSING\nPWM ativo", penwidth=2.2]; ABS [label="ABSORPTION\nbomba off"]; LCK [label="LOCKOUT\nexige ACK", fillcolor="#fdecea", color="#b85450"];
+    IDLE -> DOS [label="índice < seco ∧ solo válido\n∧ nível ok ∧ cota diária"]; DOS -> ABS [label="fim da dose"];
+    ABS -> IDLE [label="fim da absorção"]; DOS -> LCK [label="tempo máx. ∨ nível baixo\n∨ solo inválido"]; LCK -> IDLE [label="ACK + permissivos"];
+  }
+}

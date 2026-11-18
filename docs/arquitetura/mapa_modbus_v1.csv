@@ -1,0 +1,74 @@
+tabela,offset,referencia,nome,tipo,escala,unidade,acesso,faixa_ou_enum,descricao
+IR,0,30001,map_version,uint16,1,-,R,100,Versão do mapa (100 = v1.00)
+IR,1,30002,global_state,uint16,1,enum,R,0 BOOT|1 SELF_TEST|2 READY|3 FAULT|4 MAINTENANCE,Estado global do controlador
+IR,2,30003,alarms,uint16,1,bits,R,b0 SOLO|b1 AR|b2 SUBSTRATO_T|b3 NIVEL_BAIXO|b4 TIMEOUT_BOMBA|b5 RELOGIO|b6 CONFIG|b7 LUZ_NAO_CONFIRMADA|b8 TEMP_ALTA|b9 TEMP_BAIXA|b10 COTA_DIARIA|b11 SAIDA,Alarmes ativos
+IR,3,30004,outputs,uint16,1,bits,R,b0 bomba|b1 exaustor|b2 luz|b3 buzzer,Saídas comandadas (estado elétrico solicitado)
+IR,4,30005,modes,uint16,1,bits,R,b0-1 bomba|b2-3 exaustor|b4-5 luz (0 OFF 1 MANUAL 2 AUTO),Modo efetivo de cada atuador
+IR,5,30006,pump_state,uint16,1,enum,R,0 IDLE|1 DOSING|2 ABSORPTION|3 LOCKOUT,Subestado da bomba
+IR,6,30007,soil_adc_raw,uint16,1,ADC,R,0-4095,Leitura bruta média da sonda
+IR,7,30008,soil_mv,uint16,1,mV,R,0-3300,Tensão calibrada (adc_cali) da sonda
+IR,8,30009,soil_index,uint16,0.1,%,R,0-1000,Índice relativo do substrato (‰)
+IR,9,30010,soil_q,uint16,1,enum,R,0 AUSENTE|1 VALIDA|2 ERRO|3 OBSOLETA|4 SEM_CALIBRACAO,Qualidade do solo
+IR,10,30011,air_temp,int16,0.01,°C,R,-4000-8000,Temperatura do ar (DHT22)
+IR,11,30012,air_rh,uint16,0.1,%,R,0-1000,Umidade relativa do ar
+IR,12,30013,air_q,uint16,1,enum,R,0 AUSENTE|1 VALIDA|2 ERRO|3 OBSOLETA,Qualidade do ar
+IR,13,30014,vpd,uint16,0.001,kPa,R,0-9999,Déficit de pressão de vapor
+IR,14,30015,vpd_q,uint16,1,enum,R,0 AUSENTE|1 VALIDA|2 ERRO|3 OBSOLETA,Qualidade do VPD (derivada)
+IR,15,30016,substrate_temp,int16,0.01,°C,R,-4000-8000,Temperatura do substrato (DS18B20)
+IR,16,30017,substrate_q,uint16,1,enum,R,0 AUSENTE|1 VALIDA|2 ERRO|3 OBSOLETA,Qualidade do DS18B20
+IR,17,30018,light_adc,uint16,1,ADC,R,0-4095,Leitura do LDR
+IR,18,30019,light_q,uint16,1,enum,R,0 AUSENTE|1 VALIDA|2 ERRO|3 OBSOLETA,Qualidade do LDR
+IR,19,30020,level,uint16,1,enum,R,0 DESCONHECIDO|1 OK|2 BAIXO,Nível do reservatório
+IR,20,30021,pump_duty,uint16,0.1,%,R,0-1000,Duty aplicado à bomba (‰)
+IR,21,30022,led_dim,uint16,0.1,%,R,0-1000,Dimerização aplicada ao LED (‰)
+IR,22,30023,age_soil,uint16,1,s,R,0-65535,Idade da última amostra válida do solo
+IR,23,30024,age_air,uint16,1,s,R,0-65535,Idade da última amostra válida do ar
+IR,24,30025,age_substrate,uint16,1,s,R,0-65535,Idade da última amostra válida do substrato
+IR,25,30026,clock_valid,uint16,1,bool,R,0|1,Relógio sincronizado (SNTP)
+IR,26,30027,utc_hi,uint32_hi,1,s,R,-,UTC Unix (palavra alta) — válido só com clock_valid=1
+IR,27,30028,utc_lo,uint32_lo,1,s,R,-,UTC Unix (palavra baixa)
+IR,28,30029,uptime_hi,uint32_hi,1,s,R,-,Tempo desde o boot (palavra alta)
+IR,29,30030,uptime_lo,uint32_lo,1,s,R,-,Tempo desde o boot (palavra baixa)
+IR,30,30031,snapshot_seq_hi,uint32_hi,1,-,R,-,Sequência do snapshot (palavra alta)
+IR,31,30032,snapshot_seq_lo,uint32_lo,1,-,R,-,Sequência do snapshot (palavra baixa)
+IR,32,30033,boot_id_hi,uint32_hi,1,-,R,-,Identificador do boot (muda a cada reinício)
+IR,33,30034,boot_id_lo,uint32_lo,1,-,R,-,Identificador do boot (palavra baixa)
+IR,34,30035,last_cmd_seq,uint16,1,-,R,0-65535,Eco da sequência do último comando
+IR,35,30036,last_cmd_result,uint16,1,enum,R,0 NENHUM|1 ACEITO|2 CONCLUIDO|3 INVALIDO|4 INTERTRAVADO|5 EXPIRADO|6 OCUPADO|7 BOOT_ID_INCORRETO,Decisão do controlador sobre o último comando
+IR,36,30037,last_cmd_origin,uint16,1,enum,R,0 NENHUM|1 MODBUS|2 BOTAO|3 POTENCIOMETRO,Origem do último comando
+IR,37,30038,pump_s_today,uint16,1,s,R,0-65535,Segundos de bomba no dia (zera à meia-noite local)
+IR,38,30039,irrigations_today,uint16,1,-,R,0-65535,Pulsos de irrigação no dia
+IR,39,30040,config_rev,uint16,1,-,R,0-65535,Revisão da configuração efetiva
+IR,40,30041,calib_id,uint16,1,-,R,0-65535,Identificador da calibração efetiva
+IR,41,30042,water_ml_today,uint16,1,mL,R,0-65535,Água estimada no dia (0 se vazão não caracterizada)
+HR,0,40001,soil_dry_threshold,uint16,0.1,%,RW-bloco,0-1000,Abaixo disso inicia ciclo de irrigação
+HR,1,40002,soil_wet_target,uint16,0.1,%,RW-bloco,>soil_dry_threshold,Ciclo termina quando índice ≥ alvo após absorção
+HR,2,40003,dose_s,uint16,1,s,RW-bloco,1-pump_max_on_s,Duração de cada pulso
+HR,3,40004,absorption_s,uint16,1,s,RW-bloco,60-7200,Espera entre pulsos
+HR,4,40005,pump_max_on_s,uint16,1,s,RW-bloco,1-120,Tempo máximo contínuo (teto local 120 s)
+HR,5,40006,pump_duty_auto,uint16,0.1,%,RW-bloco,100-1000,Duty da bomba no modo AUTO
+HR,6,40007,fan_on_temp,int16,0.01,°C,RW-bloco,1500-4500,Exaustor liga acima
+HR,7,40008,fan_off_temp,int16,0.01,°C,RW-bloco,<fan_on_temp,Exaustor desliga abaixo
+HR,8,40009,fan_on_rh,uint16,0.1,%,RW-bloco,300-1000,Exaustor liga acima (UR)
+HR,9,40010,fan_off_rh,uint16,0.1,%,RW-bloco,<fan_on_rh,Exaustor desliga abaixo (UR)
+HR,10,40011,light_on_min,uint16,1,min,RW-bloco,0-1439,Início do fotoperíodo (hora local UTC-3)
+HR,11,40012,light_off_min,uint16,1,min,RW-bloco,0-1439,Fim do fotoperíodo; igual ao início = desligada
+HR,12,40013,led_dim_max,uint16,0.1,%,RW-bloco,0-1000,Dimerização máxima
+HR,13,40014,ramp_min,uint16,1,min,RW-bloco,0-120,Rampa de nascer/pôr do sol
+HR,14,40015,max_daily_pump_s,uint16,1,s,RW-bloco,0-1800,Cota diária de bomba
+HR,15,40016,config_rev_candidate,uint16,1,-,RW-bloco,>config_rev,Revisão candidata (deve ser maior que a efetiva)
+HR,32,40033,cmd_boot_id_hi,uint32_hi,1,-,W-bloco,=boot_id,Boot ID esperado (palavra alta)
+HR,33,40034,cmd_boot_id_lo,uint32_lo,1,-,W-bloco,=boot_id,Boot ID esperado (palavra baixa)
+HR,34,40035,cmd_seq,uint16,1,-,W-bloco,>last_cmd_seq,Sequência do comando
+HR,35,40036,cmd_actuator,uint16,1,enum,W-bloco,1 BOMBA|2 EXAUSTOR|3 LUZ|4 SISTEMA,Alvo do comando
+HR,36,40037,cmd_operation,uint16,1,enum,W-bloco,0 PARAR|1 LIGAR_MANUAL|2 MODO_AUTO|3 MODO_OFF|4 RECONHECER_ALARME|5 ENTRAR_MANUTENCAO|6 SAIR_MANUTENCAO,Operação solicitada
+HR,37,40038,cmd_duration_s,uint16,1,s,W-bloco,1-limite,Duração (obrigatória em LIGAR_MANUAL)
+HR,38,40039,cmd_argument,uint16,1,-,W-bloco,0-1000,Duty/dimer em ‰ para LIGAR_MANUAL (0 = padrão)
+HR,48,40049,cal_soil_mv_dry,uint16,1,mV,W-bloco-MAINT,0-3300,Tensão da sonda no ponto seco
+HR,49,40050,cal_soil_mv_wet,uint16,1,mV,W-bloco-MAINT,0-3300,Tensão da sonda no ponto saturado (≠ seco)
+HR,50,40051,cal_id,uint16,1,-,W-bloco-MAINT,1-65535,Identificador do ensaio de calibração
+HR,51,40052,cal_light_threshold,uint16,1,ADC,W-bloco-MAINT,0-4095,Limiar do LDR para luz confirmada
+HR,64,40065,ai_seq,uint16,1,-,RW-consultivo,0-65535,Sequência da recomendação da IA
+HR,65,40066,ai_minutes_to_dry,uint16,1,min,RW-consultivo,0-65534 (65535 desconhecido),Previsão de minutos até o limiar seco
+HR,66,40067,ai_anomaly_score,uint16,0.1,%,RW-consultivo,0-1000,Escore de anomalia
+HR,67,40068,ai_flags,uint16,1,bits,RW-consultivo,b0 BOMBA_SEM_EFEITO|b1 SENSOR_TRAVADO|b2 DERIVA,Indicações da IA (não usadas em proteção)

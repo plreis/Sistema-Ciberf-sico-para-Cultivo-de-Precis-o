@@ -1,0 +1,27 @@
+[
+  {
+    "arquivo": "/home/plreis/esp/Precision_Farm_PVT/Precision_Farm/main/main.c",
+    "sha256": "2db2797532045993176a9c757f4d06872473a80f839234642a0756d57acc1051",
+    "bytes": 12497
+  },
+  {
+    "arquivo": "/home/plreis/esp/Precision_Farm_PVT/Precision_Farm/main/CMakeLists.txt",
+    "sha256": "b86b47764498955106b01feae545e3b6288306ba881f77c52ca8aef41bf42e78",
+    "bytes": 286
+  },
+  {
+    "arquivo": "/home/plreis/esp/Precision_Farm_PVT/Precision_Farm/CMakeLists.txt",
+    "sha256": "6dedb4e5e1580f67fc2c391f6c6e40a1abc9d75a012bdc63c1489536b02883e2",
+    "bytes": 236
+  },
+  {
+    "arquivo": "/home/plreis/esp/Precision_Farm_PVT/Precision_Farm/bancada.py",
+    "sha256": "7567bbb29ce3d6d47d9eca92523fa8b0b7b63252a9dd5f18c9b210916eb17344",
+    "bytes": 6734
+  },
+  {
+    "arquivo": "/home/plreis/esp/Precision_Farm_PVT/Precision_Farm/salvar_serial.py",
+    "sha256": "52cdf25f5de5a3e95bc5c35fb39b1431659945d800caf7c5094e9eb30e205c36",
+    "bytes": 2214
+  }
+]

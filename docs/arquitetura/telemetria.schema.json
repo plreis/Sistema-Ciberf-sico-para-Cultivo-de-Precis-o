@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:utfpr:sccp:v1:telemetria",
+  "title": "SCCP - telemetria MQTT v1",
+  "type": "object",
+  "required": ["ts", "boot_id", "seq", "estado", "solo", "ar", "substrato", "luz", "nivel", "saidas", "modos", "bomba", "alarmes"],
+  "$defs": {
+    "q": { "enum": ["AUSENTE", "VALIDA", "ERRO", "OBSOLETA", "SEM_CALIBRACAO"] },
+    "modo": { "enum": ["OFF", "MANUAL", "AUTO"] }
+  },
+  "properties": {
+    "ts": { "type": "string", "format": "date-time" },
+    "boot_id": { "type": "integer", "minimum": 0 },
+    "seq": { "type": "integer", "minimum": 0 },
+    "estado": { "enum": ["BOOT", "SELF_TEST", "READY", "FAULT", "MAINTENANCE"] },
+    "solo": {
+      "type": "object", "required": ["indice_pct", "mv", "q", "idade_s"],
+      "properties": {
+        "indice_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "mv": { "type": "integer", "minimum": 0, "maximum": 3300 },
+        "q": { "$ref": "#/$defs/q" },
+        "idade_s": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "ar": {
+      "type": "object", "required": ["t_c", "ur_pct", "vpd_kpa", "q", "idade_s"],
+      "properties": {
+        "t_c": { "type": "number", "minimum": -40, "maximum": 80 },
+        "ur_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "vpd_kpa": { "type": "number", "minimum": 0, "maximum": 10 },
+        "q": { "$ref": "#/$defs/q" },
+        "idade_s": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "substrato": {
+      "type": "object", "required": ["t_c", "q"],
+      "properties": { "t_c": { "type": "number" }, "q": { "$ref": "#/$defs/q" } }
+    },
+    "luz": {
+      "type": "object", "required": ["ldr", "dimer_pct", "q"],
+      "properties": {
+        "ldr": { "type": "integer", "minimum": 0, "maximum": 4095 },
+        "dimer_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "q": { "$ref": "#/$defs/q" }
+      }
+    },
+    "nivel": { "enum": ["DESCONHECIDO", "OK", "BAIXO"] },
+    "saidas": {
+      "type": "object", "required": ["bomba", "exaustor", "luz"],
+      "properties": { "bomba": { "type": "boolean" }, "exaustor": { "type": "boolean" }, "luz": { "type": "boolean" } }
+    },
+    "modos": {
+      "type": "object", "required": ["bomba", "exaustor", "luz"],
+      "properties": { "bomba": { "$ref": "#/$defs/modo" }, "exaustor": { "$ref": "#/$defs/modo" }, "luz": { "$ref": "#/$defs/modo" } }
+    },
+    "bomba": {
+      "type": "object", "required": ["estado", "s_hoje", "pulsos_hoje"],
+      "properties": {
+        "estado": { "enum": ["IDLE", "DOSING", "ABSORPTION", "LOCKOUT"] },
+        "s_hoje": { "type": "integer", "minimum": 0 },
+        "pulsos_hoje": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "alarmes": {
+      "type": "array",
+      "items": { "enum": ["SOLO", "AR", "SUBSTRATO_T", "NIVEL_BAIXO", "TIMEOUT_BOMBA", "RELOGIO", "CONFIG", "LUZ_NAO_CONFIRMADA", "TEMP_ALTA", "TEMP_BAIXA", "COTA_DIARIA", "SAIDA", "COMUNICACAO"] }
+    }
+  }
+}

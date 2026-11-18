@@ -1,0 +1,27 @@
+digraph F {
+  graph [rankdir=TB, fontname="Lato", fontsize=12, pad=0.25, nodesep=0.3, ranksep=0.45, bgcolor="white", newrank=true];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#334155", fontname="Lato", fontsize=11, penwidth=1.2, margin="0.14,0.06"];
+  edge [fontname="Lato", fontsize=9.5, color="#334155", arrowsize=0.7];
+  subgraph cluster_in { label="Drivers de entrada"; style="rounded,filled"; fillcolor="#fdf4e6"; color="#c9892b"; fontcolor="#7a4a06";
+    adc [label="ADC1 + adc_cali\nsolo 34 · LDR 35 · pot 32"]; ow [label="1-Wire (RMT)\nDS18B20 · GPIO4"]; dht [label="DHT22 · GPIO16"]; gpioin [label="GPIO entrada\nboia 14 · botão 13"]; }
+  subgraph cluster_app { label="Aplicação · tarefas FreeRTOS"; style="rounded,filled"; fillcolor="#e9f6ee"; color="#4d9a6a"; fontcolor="#21613a";
+    acq [label="sccp_acquisition\nperíodo 1 s\nvalor · qualidade · idade"];
+    snap [label="SensorSnapshot\n(mutex)", shape=cylinder, fillcolor="#f1f5f9"];
+    cfg [label="sccp_config\nNVS · CRC · versão"];
+    cmdq [label="fila de comandos\nseq · origem · prazo", shape=cylinder, fillcolor="#f1f5f9"];
+    ctl [label="sccp_control\nperíodo 100 ms\nestados · intertravamentos", penwidth=2.2];
+    evt [label="EventGroup\nalarmes", shape=cylinder, fillcolor="#f1f5f9"];
+    outp [label="sccp_outputs\núnica escrita física"];
+    mb [label="sccp_modbus\nesp-modbus TCP slave"]; net [label="sccp_net\nWi-Fi STA · SNTP"]; hmi [label="sccp_hmi\nOLED · botão · buzzer"]; logm [label="sccp_log\nCSV serial"];
+  }
+  subgraph cluster_out { label="Drivers de saída"; style="rounded,filled"; fillcolor="#fdf4e6"; color="#c9892b"; fontcolor="#7a4a06";
+    ledc [label="LEDC PWM\nbomba 25 · LED 26"]; gpioout [label="GPIO saída\nrelé 27 · relé 33 · buzzer 17"]; i2c [label="I2C · OLED 0x3C\nGPIO21/22"]; }
+  adc -> acq; ow -> acq; dht -> acq; gpioin -> acq;
+  acq -> snap; snap -> ctl; cfg -> ctl; cmdq -> ctl; ctl -> outp; ctl -> evt;
+  outp -> ledc; outp -> gpioout;
+  snap -> mb [label="leitura FC04"]; mb -> cmdq [label="FC16 comando"]; mb -> cfg [label="FC16 config validada"];
+  net -> mb [style=dashed, label="IP"]; net -> ctl [style=dashed, label="hora válida"];
+  gpioin -> hmi [style=dotted, label="botão"]; hmi -> cmdq [label="ACK local"]; evt -> hmi; hmi -> i2c; snap -> logm;
+  {rank=same; acq; net}
+  {rank=same; ledc; gpioout; i2c}
+}

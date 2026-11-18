@@ -1,0 +1,16 @@
+menu "SCCP - Rede e coleta de bancada"
+config BANCADA_SSID
+    string "Nome do Wi-Fi (2,4 GHz)"
+    default "CONFIGURE_NO_MENUCONFIG"
+    help
+        Nunca versionar o SSID real. Defina via `idf.py menuconfig`;
+        o arquivo sdkconfig está no .gitignore.
+config BANCADA_PASSWORD
+    string "Senha do Wi-Fi"
+    default ""
+    help
+        Nunca versionar a senha real. Defina via `idf.py menuconfig`.
+config BANCADA_URL
+    string "URL de coleta"
+    default "http://IP_DO_NOTEBOOK:8765/coleta"
+endmenu

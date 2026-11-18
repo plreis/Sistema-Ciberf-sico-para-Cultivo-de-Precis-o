@@ -1,0 +1,8 @@
+# Compilação da baseline do repositório — 18/11/2026
+firmware/main/main.c sha256: 2db2797532045993176a9c757f4d06872473a80f839234642a0756d57acc1051
+ESP-IDF v6.1 · alvo esp32 · compilado em cópia sem acentos no caminho
+resultado: exit=0 · warnings=0 · sccp.bin 167152 bytes
+observação: caminhos com 'Á' (ex.: 'Área de trabalho') quebram o GCC (picolibc.specs); clonar em caminho ASCII.
+---- final do log ----
+sccp.bin binary size 0x28cf0 bytes. Smallest app partition is 0x100000 bytes. 0xd7310 bytes (84%) free.
+Project build complete. To flash, run:

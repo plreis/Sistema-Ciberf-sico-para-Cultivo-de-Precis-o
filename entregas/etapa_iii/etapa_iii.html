@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>SCCP — Etapa III: Matriz morfológica e arquitetura de modularização</title>
+<link rel="stylesheet" href="../estilo_entrega.css">
+</head>
+<body>
+
+<section class="capa">
+  <div class="topo">
+    <img src="../logo_utfpr.png" alt="UTFPR">
+    <div class="inst">Universidade Tecnológica Federal do Paraná<br>Engenharia de Computação<br>Oficina de Integração 2 — Automação de Sistemas Industriais</div>
+  </div>
+  <div class="meio">
+    <h1>Sistema Ciberfísico para Cultivo de Precisão (SCCP)</h1>
+    <div class="sub">Etapa III — Matriz morfológica e arquitetura de modularização do projeto</div>
+    <p class="resumo">Uma caixa de cultivo automatizada para um tomateiro serve como planta-piloto de uma unidade de cultivo protegido. O controle é local, em ESP32 com FreeRTOS, e a supervisão é industrial: Modbus TCP até o SCADA-LTS, interoperabilidade por OPC UA, mensageria IIoT por MQTT e IA consultiva para o manejo da irrigação. A matriz morfológica gera e seleciona as alternativas. A arquitetura decompõe a solução em módulos com interfaces, eventos, telas e testes de unidade.</p>
+    <img class="hero" src="figuras/prototipo_sccp_box.png" alt="Ilustração conceitual da SCCP Box">
+  </div>
+  <div class="rodape">
+    <div><b>Equipe</b>Pedro Lucas dos Reis Silva — RA 2272040<br>Vitor Hugo Leite Arruda de Oliveira — RA 2408880<br>Marcos Tadao Shoji — RA 2374200</div>
+    <div><b>Professor</b>Prof. Wagner Endo<br><b style="margin-top:6pt">Data</b>18 de novembro de 2026<br><b style="margin-top:6pt">Repositório</b>github.com/plreis/Sistema-Ciberf-sico-para-Cultivo-de-Precis-o (privado)</div>
+  </div>
+</section>
+
+<section class="pb toc">
+  <h2>Sumário</h2>
+  <ol>
+    <li><span>1. Sistema automatizado e objetivo desta etapa</span></li>
+    <li><span>2. Método: matriz morfológica orientada à integração industrial</span></li>
+    <li><span>3. Matriz morfológica</span></li>
+    <li><span>4. Avaliação das combinações e solução selecionada</span></li>
+    <li><span>5. Arquitetura em camadas da automação</span></li>
+    <li><span>6. Modularização: funções, eventos, telas e front/middle/back-end</span></li>
+    <li><span>7. Contratos de integração: Modbus TCP, OPC UA e MQTT</span></li>
+    <li><span>8. Aplicação de inteligência artificial</span></li>
+    <li><span>9. Testes de unidade como partes da arquitetura</span></li>
+    <li><span>10. Plano de incrementos, responsáveis e riscos</span></li>
+    <li><span>Referências</span></li>
+    <li><span>Apêndice A — Pinagem e montagem (Wokwi)</span></li>
+  </ol>
+  <div class="note"><b>Como ler este documento.</b> As seções 2 a 4 respondem à <i>matriz morfológica</i> (parâmetros da solução × alternativas). As seções 5 a 9 respondem à <i>arquitetura de modularização</i>: funções, aplicação dirigida a eventos, telas do supervisório, front/middle/back-end e testes de unidade. Os contratos completos (mapa Modbus em CSV, espaço de endereços OPC UA, JSON Schema do MQTT e pinagem) estão no repositório do grupo, citado na capa.</div>
+</section>
+
+<h2 class="pb">1. Sistema automatizado e objetivo desta etapa</h2>
+<p>O sistema escolhido é uma <b>unidade de cultivo protegido</b>, reduzida para bancada como a <b>SCCP Box</b>: uma caixa de 40 × 40 × 60 cm com <b>um tomateiro da cultivar anã Micro-Tom</b>, iluminação LED, exaustão, irrigação por gotejamento a partir de um reservatório e um controlador ESP32. A Micro-Tom foi escolhida por ser uma planta-modelo de pesquisa com porte reduzido (Scott; Harbaugh, 1989; Meissner <i>et al.</i>, 1997). Isso permite fechar o ciclo vegetativo e reprodutivo dentro da caixa e medir efeitos de irrigação e luz em pouco espaço.</p>
+<p>O tomateiro é um bom demonstrador porque reage a <b>irregularidade hídrica</b>, e a podridão apical está associada à baixa disponibilidade de cálcio agravada por regas irregulares. Ele também depende de <b>luz e clima</b>: fotoperíodo, temperatura e déficit de pressão de vapor (VPD). Assim, a mesma planta exercita as três malhas de controle do projeto: irrigação, exaustão e iluminação.</p>
+<p>A caixa é a escala de bancada de uma arquitetura que precisa crescer para <b>escala industrial</b>: várias zonas (caixas, bancadas ou estufas), cada uma com o seu controlador, supervisionadas por SCADA e integradas por protocolos abertos. Por isso, o foco desta etapa, alinhado às diretrizes da disciplina, é a <b>integração</b>: SCADA, redes industriais de comunicação, OPC, IIoT e IA, cada uma com interface definida e testável.</p>
+<h3>1.1 O que mudou em relação às Etapas I e II</h3>
+<ul>
+  <li><b>Clima do ar com DHT22</b> (temperatura e UR → VPD). O DS18B20 passa a medir a <b>temperatura do substrato</b>.</li>
+  <li><b>Confirmação física da luz</b> (LDR), <b>nível do reservatório</b> (boia) e <b>IHM local</b> (OLED, botão e buzzer).</li>
+  <li><b>Gateway de integração</b> no notebook: Modbus TCP → <b>servidor OPC UA</b> e → <b>MQTT</b>, com dashboard IIoT e histórico.</li>
+  <li><b>IA consultiva</b>: previsão de secagem do substrato e detecção de anomalias, sem comando direto de atuadores.</li>
+  <li><b>Correções de segurança</b> identificadas na revisão do firmware de bancada: limite de tensão da bomba feito em hardware (buck de 9 V) e não só por duty cycle; estado seguro no reset; tratamento de falha do ADC.</li>
+</ul>
+
+<h2>2. Método: matriz morfológica orientada à integração industrial</h2>
+<p>A análise morfológica, proposta por Fritz Zwicky e sistematizada por Ritchey (2006), decompõe um problema complexo em <b>parâmetros</b> (linhas) e lista para cada um as <b>alternativas</b> (colunas). Uma solução é um caminho que escolhe uma alternativa por linha. Kanda, Souza e Held (2018), artigo indicado pela disciplina, mostram que a matriz tradicional ganha poder quando se acrescenta uma <b>dimensão orientadora</b>. No artigo, essa dimensão é a bioinspiração, que reúne atributos menos tangíveis e guia a escolha das opções em várias linhas ao mesmo tempo.</p>
+<p>Neste projeto a dimensão orientadora é a <b>integração industrial</b>. Toda alternativa é avaliada também por esta pergunta: <i>"esta escolha mantém o dado identificável, com qualidade e tempo, do sensor até o SCADA, o OPC UA e o MQTT, e permite crescer para várias zonas?"</i> A matriz foi dividida em dois blocos:</p>
+<ul>
+  <li><b>Bloco A — campo e controle</b> (níveis 0 a 2 da pirâmide de automação): o que mede, o que atua e quem decide.</li>
+  <li><b>Bloco B — integração</b> (níveis 2 a 4): como o dado sobe, é supervisionado, interoperado, armazenado e analisado.</li>
+</ul>
+<p>Os critérios de seleção, com pesos, são: <b>C1</b> aderência à integração industrial (35 %); <b>C2</b> custo e disponibilidade na equipe (25 %); <b>C3</b> testabilidade e risco técnico/elétrico (25 %); <b>C4</b> escalabilidade para várias zonas e para produto (15 %). As células destacadas em amarelo formam a <b>solução de referência</b>. As células verdes tracejadas formam a <b>rota de contingência</b>, usada se um componente da referência falhar em bancada ou faltar no prazo.</p>
+
+<h2>3. Matriz morfológica</h2>
+<div class="legend"><span class="l-sel">solução de referência</span><span class="l-alt">rota de contingência</span></div>
+<h3>3.1 Bloco A — campo e controle</h3>
+<table>
+  <thead><tr><th style="width:19%">Parâmetro / função</th><th>Alternativa 1</th><th>Alternativa 2</th><th>Alternativa 3</th></tr></thead>
+  <tbody>
+    <tr><td class="par">P1 · Umidade do substrato</td><td class="sel">Sonda capacitiva v2.0 (ADC) com calibração em 2 pontos e qualidade da medida</td><td>Sonda resistiva de eletrodos (corrosão e deriva)</td><td class="alt">Referência gravimétrica (célula de carga + HX711) para validar a sonda</td></tr>
+    <tr><td class="par">P2 · Clima do ar (T, UR → VPD)</td><td class="sel">DHT22 (1 fio, ±0,5 °C, ±2–5 % UR)</td><td class="alt">SHT31 (I2C, melhor estabilidade de UR)</td><td>BME280 (T, UR e pressão; I2C)</td></tr>
+    <tr><td class="par">P3 · Temperatura do substrato</td><td class="sel">DS18B20 à prova d'água (1-Wire, CRC)</td><td>NTC 10 k + ADC</td><td>Termopar + MAX6675</td></tr>
+    <tr><td class="par">P4 · Confirmação de iluminação</td><td class="sel">LDR + ADC (luz acendeu / não acendeu)</td><td class="alt">BH1750 (lux, I2C)</td><td>Sensor quântico PAR (custo alto)</td></tr>
+    <tr><td class="par">P5 · Nível do reservatório</td><td class="sel">Boia magnética, contato fechado = água OK (falha segura)</td><td class="alt">Ultrassom HC-SR04 (nível contínuo)</td><td>Sensor capacitivo sem contato (XKC-Y25)</td></tr>
+    <tr><td class="par">P6 · Controlador local</td><td class="sel">ESP32 DevKit V1 (Wi-Fi, 2 núcleos, ADC, LEDC, RMT)</td><td>CLP compacto (custo e licença de software)</td><td>Raspberry Pi (Linux, sem tempo real nem ADC)</td></tr>
+    <tr><td class="par">P7 · Firmware e SO</td><td class="sel">ESP-IDF v6.1 + FreeRTOS (tarefas, filas, NVS, esp-modbus)</td><td class="alt">Arduino core para ESP32</td><td>MicroPython</td></tr>
+    <tr><td class="par">P8 · Acionamento da bomba</td><td class="sel">MOSFET <i>logic-level</i> + PWM, buck de 9 V como limite físico, diodo de roda livre</td><td class="alt">Relé liga/desliga (sem modulação)</td><td>Ponte H (L298N/TB6612)</td></tr>
+    <tr><td class="par">P9 · Iluminação</td><td class="sel">Relé 2 (habilita) + PWM de dimerização com rampa nascer/pôr do sol</td><td class="alt">Somente relé (liga/desliga)</td><td>Driver de LED com entrada 0–10 V</td></tr>
+    <tr><td class="par">P10 · Exaustão</td><td class="sel">Relé 1 com histerese de temperatura e UR</td><td>Ventilador PWM de 4 fios (velocidade variável)</td><td>Exaustão contínua</td></tr>
+    <tr><td class="par">P11 · Estratégia de irrigação</td><td class="alt">Temporização fixa (horários)</td><td class="sel">Pulsos por limiar + absorção + cotas e bloqueios</td><td>PID contínuo sobre o índice (atraso grande da água no solo)</td></tr>
+    <tr><td class="par">P12 · IHM local</td><td class="sel">OLED 128×64 + botão + buzzer</td><td class="alt">LCD 16×2 I2C</td><td>Sem IHM (somente serial)</td></tr>
+  </tbody>
+</table>
+
+<h3>3.2 Bloco B — integração (dimensão orientadora)</h3>
+<table>
+  <thead><tr><th style="width:19%">Parâmetro / função</th><th>Alternativa 1</th><th>Alternativa 2</th><th>Alternativa 3</th></tr></thead>
+  <tbody>
+    <tr><td class="par">P13 · Protocolo de campo</td><td class="sel">Modbus TCP (ESP32 servidor; mapa versionado)</td><td class="alt">Modbus RTU sobre RS-485</td><td>MQTT direto do ESP32 (sem semântica industrial de registradores)</td></tr>
+    <tr><td class="par">P14 · Meio físico</td><td class="sel">Wi-Fi 2,4 GHz na LAN de bancada</td><td class="alt">Ethernet (W5500/LAN8720)</td><td>RS-485 até um conversor</td></tr>
+    <tr><td class="par">P15 · Supervisório SCADA</td><td class="sel">SCADA-LTS (derivado do ScadaBR, Docker, Modbus IP nativo)</td><td class="alt">ScadaBR 1.2</td><td>Elipse E3 (demo, limitada; usada como cliente OPC UA)</td></tr>
+    <tr><td class="par">P16 · Interoperabilidade OPC</td><td>Sem OPC</td><td class="sel">Servidor OPC UA no gateway do notebook</td><td>OPC UA embarcado no ESP32 (open62541: RAM e tempo de projeto)</td></tr>
+    <tr><td class="par">P17 · Gateway / middleware</td><td class="sel">Node-RED (Modbus, OPC UA, MQTT, dashboard)</td><td class="alt">Serviço Python (pymodbus, asyncua, paho)</td><td>KEPServerEX (comercial)</td></tr>
+    <tr><td class="par">P18 · Mensageria IIoT</td><td class="sel">MQTT com broker Mosquitto local e ACL</td><td>HTTP/REST</td><td>MQTT em nuvem gerenciada</td></tr>
+    <tr><td class="par">P19 · Dashboard IIoT</td><td class="sel">Node-RED Dashboard 2.0</td><td class="alt">Grafana</td><td>Aplicativo próprio</td></tr>
+    <tr><td class="par">P20 · Histórico</td><td>Somente histórico do SCADA</td><td class="sel">SQLite no gateway (fonte da IA, exporta CSV)</td><td class="alt">InfluxDB (séries temporais; fase 2)</td></tr>
+    <tr><td class="par">P21 · Inteligência artificial</td><td class="sel">Previsão de secagem + detecção de anomalias (Python, consultiva)</td><td>TinyML no ESP32 (expansão RX-02)</td><td>Visão computacional da planta (ESP32-CAM)</td></tr>
+    <tr><td class="par">P22 · Telemetria de longo alcance</td><td class="alt">Sem rádio no protótipo</td><td class="sel">LoRa P2P 915 MHz para nó remoto de zona (fase 3)</td><td>LoRaWAN em rede pública</td></tr>
+    <tr><td class="par">P23 · Segurança de acesso</td><td class="sel">LAN isolada + perfis no SCADA + autenticação no OPC UA e no MQTT</td><td>VPN para acesso remoto</td><td>TLS fim a fim com certificados (fase 2)</td></tr>
+  </tbody>
+</table>
+<p class="small">Combinações possíveis: 3<sup>23</sup> ≈ 9,4 × 10<sup>10</sup>. A dimensão orientadora e as restrições elétricas reduzem o espaço a poucos conceitos coerentes, avaliados na seção 4.</p>
+
+<h2>4. Avaliação das combinações e solução selecionada</h2>
+<p>Três conceitos foram montados como caminhos completos pela matriz e avaliados pelos critérios ponderados (notas de 1 a 5, atribuídas pela equipe com justificativa):</p>
+<ul>
+  <li><b>Conceito A — Referência integrada:</b> células amarelas. Modbus TCP até SCADA-LTS, gateway OPC UA + MQTT, IA consultiva e LoRa como expansão.</li>
+  <li><b>Conceito B — Mínimo industrial:</b> Modbus TCP + SCADA-LTS apenas, sem OPC UA, IIoT ou IA, com relés liga/desliga.</li>
+  <li><b>Conceito C — IIoT em nuvem:</b> ESP32 publicando MQTT direto em nuvem gerenciada, com aplicativo próprio e sem SCADA.</li>
+</ul>
+<table class="keep">
+  <thead><tr><th>Critério (peso)</th><th class="num">A · Referência integrada</th><th class="num">B · Mínimo industrial</th><th class="num">C · IIoT em nuvem</th><th>Justificativa resumida</th></tr></thead>
+  <tbody>
+    <tr><td>C1 Integração industrial (0,35)</td><td class="num">5</td><td class="num">3</td><td class="num">2</td><td>A cobre SCADA, rede industrial, OPC, IIoT e IA. C não usa protocolo industrial.</td></tr>
+    <tr><td>C2 Custo e disponibilidade (0,25)</td><td class="num">4</td><td class="num">5</td><td class="num">3</td><td>Tudo em software livre no notebook. C depende de serviço pago.</td></tr>
+    <tr><td>C3 Testabilidade e risco (0,25)</td><td class="num">4</td><td class="num">5</td><td class="num">3</td><td>A tem mais partes, mas cada interface tem teste de contrato e simulador.</td></tr>
+    <tr><td>C4 Escalabilidade (0,15)</td><td class="num">4</td><td class="num">2</td><td class="num">5</td><td>A escala por zonas (um servidor Modbus por zona, um namespace OPC UA).</td></tr>
+    <tr><td><b>Pontuação ponderada</b></td><td class="num sel">4,35</td><td class="num">3,85</td><td class="num">2,95</td><td><b>Conceito A selecionado</b>; o B é o subconjunto entregue primeiro (marco M2).</td></tr>
+  </tbody>
+</table>
+<p>A solução selecionada está materializada na SCCP Box (ilustração da capa). A seleção do Conceito A não descarta o B: <b>B é literalmente o primeiro incremento de A</b>. Isso reduz o risco, porque uma demonstração Modbus–SCADA funcional existe antes das camadas OPC UA, MQTT e IA. A rota de contingência (células verdes) troca apenas peças isoladas, por exemplo Arduino core no lugar do ESP-IDF ou relé no lugar do MOSFET, sem mudar os contratos de integração. É esse o benefício de definir os contratos antes da implementação.</p>
+
+<h2 class="pb">5. Arquitetura em camadas da automação</h2>
+<p>A arquitetura segue a organização clássica da automação industrial em níveis (pirâmide da automação, referência ISA-95/IEC 62264). O princípio que atravessa todas as camadas é: <b>a decisão de acionar e as proteções ficam no nível 2 (ESP32)</b>. Os níveis 3 e 4 supervisionam, configuram, registram e recomendam, mas nunca contornam um intertravamento.</p>
+<figure><img src="figuras/arquitetura_camadas.svg" alt="Arquitetura em camadas"><div class="caption">Figura 1 — Arquitetura em camadas do SCCP e protocolos de integração.</div></figure>
+<table>
+  <thead><tr><th>Nível</th><th>Componentes</th><th>Responsabilidade</th><th>Interface com o nível acima</th></tr></thead>
+  <tbody>
+    <tr><td>0 · Processo</td><td>Substrato, planta, ar interno, luz, reservatório</td><td>Fenômeno físico controlado</td><td>Grandezas físicas</td></tr>
+    <tr><td>1 · Instrumentação e atuação</td><td>Sonda capacitiva, DS18B20, DHT22, LDR, boia; bomba, exaustor, LED</td><td>Converter grandezas em sinais e sinais em ação</td><td>ADC, 1-Wire, GPIO, PWM</td></tr>
+    <tr><td>2 · Controle local</td><td>ESP32, FreeRTOS, máquina de estados, IHM</td><td>Aquisição com qualidade, controle, intertravamentos, estado seguro</td><td>Modbus TCP (servidor)</td></tr>
+    <tr><td>3 · Supervisão e interoperabilidade</td><td>SCADA-LTS, gateway Node-RED, servidor OPC UA</td><td>Operação, alarmes, tendências, tradução de protocolos</td><td>OPC UA (4840), MQTT (1883)</td></tr>
+    <tr><td>4 · IIoT, análise e negócio</td><td>Broker MQTT, dashboard, histórico, serviço de IA</td><td>Acompanhamento remoto, dados históricos, recomendações</td><td>Tópicos MQTT e bloco consultivo</td></tr>
+  </tbody>
+</table>
+
+<h2 class="pb">6. Modularização: funções, eventos, telas e front/middle/back-end</h2>
+<h3>6.1 Módulos de firmware (aplicação dirigida a eventos)</h3>
+<p>O firmware é organizado em tarefas FreeRTOS que se comunicam por <b>snapshot protegido por mutex</b>, <b>fila de comandos</b> e <b>grupo de eventos de alarme</b>. Só o módulo <code>sccp_outputs</code> escreve nos pinos de atuação, e só por decisão de <code>sccp_control</code>. A lógica de decisão fica em um componente C puro (<code>sccp_core</code>), sem dependência de drivers, para ser testada no computador.</p>
+<figure><img src="figuras/firmware_modulos.svg" style="max-height:150mm" alt="Módulos de firmware"><div class="caption">Figura 2 — Módulos de firmware, tarefas e canais de comunicação.</div></figure>
+<table>
+  <thead><tr><th style="width:15%">Módulo</th><th style="width:30%">Responsabilidade</th><th style="width:27%">Entradas → saídas</th><th>Teste de unidade</th><th style="width:8%">Resp.</th></tr></thead>
+  <tbody>
+    <tr><td><code>sccp_acquisition</code></td><td>Ler sensores, filtrar, calibrar, atribuir qualidade e idade</td><td>ADC, 1-Wire, DHT22, GPIO → <code>SensorSnapshot</code></td><td>U01 calibração, U02 qualidade/idade, U09 VPD</td><td>Vitor</td></tr>
+    <tr><td><code>sccp_core</code> / <code>sccp_control</code></td><td>Máquinas de estado global e por atuador; intertravamentos; histerese; fotoperíodo</td><td>Snapshot, config, comandos, hora → demandas de saída, alarmes</td><td>U03–U08, U10, U13</td><td>Vitor</td></tr>
+    <tr><td><code>sccp_config</code></td><td>Validar, aplicar atomicamente e persistir configuração e calibração</td><td>Bloco candidato → config efetiva (NVS + CRC)</td><td>U12 corrupção/padrões</td><td>Vitor</td></tr>
+    <tr><td><code>sccp_outputs</code></td><td>Única escrita física: PWM e níveis lógicos; estado seguro</td><td>Demanda aprovada → GPIO/LEDC</td><td>F04 reset (bancada)</td><td>Vitor</td></tr>
+    <tr><td><code>sccp_modbus</code></td><td>Servidor Modbus TCP conforme mapa v1</td><td>Snapshot → IR; FC16 → config/fila de comandos</td><td>U11 contrato (cliente pymodbus)</td><td>Vitor</td></tr>
+    <tr><td><code>sccp_net</code></td><td>Wi-Fi STA, reconexão, SNTP</td><td>Credenciais NVS → IP, hora válida</td><td>I02 queda de rede</td><td>Vitor</td></tr>
+    <tr><td><code>sccp_hmi</code></td><td>Telas OLED, botão, buzzer</td><td>Snapshot, alarmes → I2C; botão → fila</td><td>F05 navegação</td><td>Vitor</td></tr>
+    <tr><td>Simulador ESP32</td><td>Servidor Modbus Python com cenários</td><td>Cenário → registradores v1</td><td>Mesmo teste de contrato U11</td><td>Marcos</td></tr>
+    <tr><td>Projeto SCADA-LTS</td><td>Fonte Modbus, pontos, telas, alarmes, usuários</td><td>Modbus → operação/histórico</td><td>I01, I03, I04</td><td>Marcos</td></tr>
+    <tr><td>Gateway Node-RED</td><td>Modbus → OPC UA e MQTT; comandos; histórico SQLite</td><td>IR/HR → nós OPC UA, tópicos, tabelas</td><td>I05, I06, I08</td><td>Marcos</td></tr>
+    <tr><td>Serviço de IA</td><td>Previsão de secagem e anomalias</td><td>Histórico → recomendações MQTT/HR 64–67</td><td>A01, A02</td><td>Pedro</td></tr>
+  </tbody>
+</table>
+
+<h3>6.2 Eventos e estados</h3>
+<figure><img src="figuras/estados.svg" style="max-height:105mm" alt="Máquinas de estado"><div class="caption">Figura 3 — Máquina de estado global e subestados da bomba no modo automático.</div></figure>
+<table>
+  <thead><tr><th style="width:24%">Evento</th><th style="width:14%">Origem</th><th>Tratamento no controlador</th><th style="width:22%">Efeito visível</th></tr></thead>
+  <tbody>
+    <tr><td>Reset / energização</td><td>Hardware</td><td>Saídas em 0 antes de qualquer inicialização; comandos antigos descartados; novo <code>boot_id</code></td><td>Estado BOOT → SELF_TEST</td></tr>
+    <tr><td>Índice &lt; limiar seco</td><td>Aquisição</td><td>Se solo VALIDA, nível OK e cota disponível: DOSING</td><td>Bomba ligada, contador do dia</td></tr>
+    <tr><td>Fim da dose / da absorção</td><td>Temporizador</td><td>DOSING → ABSORPTION → IDLE; novo pulso só se índice &lt; alvo úmido</td><td>Subestado da bomba</td></tr>
+    <tr><td>Tempo máximo da bomba</td><td>Temporizador</td><td>Desliga, LOCKOUT, exige ACK</td><td>Alarme TIMEOUT_BOMBA + buzzer</td></tr>
+    <tr><td>Boia aberta (nível baixo ou fio rompido)</td><td>GPIO</td><td>Bloqueia a bomba em todos os modos</td><td>Alarme NIVEL_BAIXO</td></tr>
+    <tr><td>Sensor sem resposta / CRC inválido</td><td>Aquisição</td><td>Qualidade ERRO; controle dependente bloqueado; após o limite, OBSOLETA</td><td>Valor "—" + alarme</td></tr>
+    <tr><td>T ou UR acima do limite superior</td><td>Aquisição</td><td>Exaustor liga (respeitando 60 s mínimos)</td><td>Saída exaustor</td></tr>
+    <tr><td>Entrada/saída da janela de luz</td><td>Relógio</td><td>Rampa de dimerização; relé 2</td><td>Dimer ‰</td></tr>
+    <tr><td>Luz comandada sem LDR por 30 s</td><td>Aquisição</td><td>Alarme; luz continua comandada</td><td>LUZ_NAO_CONFIRMADA</td></tr>
+    <tr><td>Relógio inválido</td><td>Rede/SNTP</td><td>Luz automática desligada</td><td>Alarme RELOGIO</td></tr>
+    <tr><td>Comando Modbus/OPC UA/MQTT</td><td>Supervisão</td><td>Valida <code>boot_id</code>, sequência, duração e intertravamentos</td><td>IR 34–36 (resultado e origem)</td></tr>
+    <tr><td>Perda de rede/notebook</td><td>Rede</td><td>Controle local continua; comandos manuais expiram</td><td>SCADA: comunicação perdida</td></tr>
+  </tbody>
+</table>
+
+<h3>6.3 Telas do sistema supervisório (SCADA-LTS)</h3>
+<table>
+  <thead><tr><th style="width:16%">Tela</th><th>Objetivo e conteúdo</th><th style="width:25%">Ações / permissão</th></tr></thead>
+  <tbody>
+    <tr><td>Sinótico</td><td>Desenho da caixa com valores ao vivo (solo, T, UR, VPD, substrato, nível), estados da bomba, do exaustor e da luz, e a qualidade de cada valor por cor</td><td>Leitura (todos); botões PARAR (operador)</td></tr>
+    <tr><td>Tendências</td><td>Gráficos de 1 h, 24 h e 7 dias do índice com marcação dos pulsos, de T/UR/VPD e das saídas</td><td>Leitura</td></tr>
+    <tr><td>Alarmes e eventos</td><td>Lista ativa e histórica, com reconhecimento e origem</td><td>Reconhecer (operador)</td></tr>
+    <tr><td>Parâmetros</td><td>Formulário do bloco de configuração 0–15 com confirmação e exibição da revisão efetiva</td><td>Escrita (engenharia)</td></tr>
+    <tr><td>Diagnóstico</td><td>Idade das amostras, <code>boot_id</code>, <i>uptime</i>, último comando, comunicação, versão do mapa, recomendações da IA</td><td>Modo manutenção (engenharia)</td></tr>
+  </tbody>
+</table>
+
+<h3>6.4 Front-end, middle e back-end</h3>
+<table>
+  <thead><tr><th style="width:16%">Camada</th><th>Componentes</th><th style="width:34%">Regra de projeto</th></tr></thead>
+  <tbody>
+    <tr><td>Front-end</td><td>Telas do SCADA-LTS, Node-RED Dashboard, OLED local, clientes OPC UA (UaExpert, Elipse E3)</td><td>Apresentam valor + qualidade + tempo; nunca mostram dado ruim como normal</td></tr>
+    <tr><td>Middle</td><td>Gateway Node-RED (Modbus ↔ OPC UA ↔ MQTT), broker Mosquitto</td><td>Traduz protocolos sem perder qualidade; autentica comandos; não decide acionamento</td></tr>
+    <tr><td>Back-end</td><td>Firmware do ESP32 (controle), histórico SQLite, serviço de IA</td><td>Controle e proteções no ESP32; dados e modelos no notebook</td></tr>
+  </tbody>
+</table>
+
+<h2>7. Contratos de integração: Modbus TCP, OPC UA e MQTT</h2>
+<p>Os contratos foram definidos <b>antes</b> da implementação, para que firmware, SCADA e gateway sejam desenvolvidos em paralelo, inclusive sem hardware, usando um simulador do ESP32 que implementa o mesmo mapa. Os arquivos completos estão no repositório: <code>docs/arquitetura/CONTRATO_MODBUS.md</code>, <code>mapa_modbus_v1.csv</code>, <code>INTEGRACAO_OPCUA_MQTT.md</code> e <code>telemetria.schema.json</code>.</p>
+<h3>7.1 Modbus TCP (campo → supervisão)</h3>
+<table>
+  <thead><tr><th style="width:15%">Área</th><th style="width:15%">Offsets</th><th>Conteúdo</th><th style="width:22%">Regra</th></tr></thead>
+  <tbody>
+    <tr><td>Input registers</td><td>0–5</td><td>Versão do mapa, estado global, alarmes (bits), saídas, modos, subestado da bomba</td><td>FC04; snapshot único</td></tr>
+    <tr><td>Input registers</td><td>6–21</td><td>Substrato (ADC, mV, índice ‰, qualidade), ar (°C×100, UR ‰, VPD kPa×1000), DS18B20, LDR, nível, duty, dimer</td><td>Escalas inteiras</td></tr>
+    <tr><td>Input registers</td><td>22–41</td><td>Idade das amostras, relógio, UTC, <i>uptime</i>, sequência, <code>boot_id</code>, resultado do comando, contadores do dia</td><td>32 bits: palavra alta primeiro</td></tr>
+    <tr><td>Holding · configuração</td><td>0–15</td><td>Limiares de irrigação, dose, absorção, tetos, histerese T/UR, fotoperíodo, dimer, rampa, cota diária, revisão</td><td>FC16 do bloco inteiro; validação atômica</td></tr>
+    <tr><td>Holding · comando</td><td>32–38</td><td><code>boot_id</code>, sequência, atuador, operação, duração, argumento</td><td>Idempotente; resultado no IR 35</td></tr>
+    <tr><td>Holding · calibração</td><td>48–51</td><td>mV seco/saturado, ID do ensaio, limiar do LDR</td><td>Só em MAINTENANCE</td></tr>
+    <tr><td>Holding · consultivo IA</td><td>64–67</td><td>Sequência, minutos até seco, escore de anomalia, indicações</td><td>Nunca usado em proteção</td></tr>
+  </tbody>
+</table>
+<h3>7.2 OPC UA (interoperabilidade)</h3>
+<pre>Objects / SCCP
+  Sistema   : Estado, Alarmes, BootId, Uptime, RelogioValido, ComunicacaoOk
+  Zona01    : Substrato{Indice, TensaoSonda, Temperatura}  Ar{Temperatura, UmidadeRelativa, VPD}
+              Luz{LeituraLDR, Dimer}  Reservatorio{Nivel}  Atuadores{Bomba, Exaustor, Iluminacao}
+              Parametros{...}  IA{MinutosAteSeco, EscoreAnomalia}
+              Metodos: SolicitarIrrigacao(duracao_s), Parar(atuador), SelecionarModo(atuador, modo), ReconhecerAlarmes()
+Namespace urn:utfpr:sccp:v1 · opc.tcp://notebook:4840/sccp · escrita e métodos só com usuário autenticado</pre>
+<h3>7.3 MQTT (IIoT)</h3>
+<table>
+  <thead><tr><th>Tópico (raiz <code>sccp/v1/utfpr/zona01</code>)</th><th>QoS/retain</th><th>Conteúdo</th></tr></thead>
+  <tbody>
+    <tr><td><code>…/telemetria</code></td><td>0 / não</td><td>JSON a cada 5 s com valor, qualidade e idade (validado por JSON Schema)</td></tr>
+    <tr><td><code>…/estado</code></td><td>1 / sim</td><td>Estado global, modos, saídas, comunicação</td></tr>
+    <tr><td><code>…/alarmes</code></td><td>1 / não</td><td>Transições de alarme</td></tr>
+    <tr><td><code>…/ia/previsao</code>, <code>…/ia/anomalia</code></td><td>1 / sim, não</td><td>Recomendações do serviço de IA</td></tr>
+    <tr><td><code>…/cmd</code> → <code>…/cmd/resultado</code></td><td>1 / não</td><td>Comandos autenticados; o resultado é o mesmo código do Modbus</td></tr>
+  </tbody>
+</table>
+<h3>7.4 Qualidade da medida em todas as camadas</h3>
+<table class="keep">
+  <thead><tr><th>ESP32 (Modbus)</th><th>OPC UA StatusCode</th><th>MQTT <code>q</code></th><th>SCADA / dashboard</th></tr></thead>
+  <tbody>
+    <tr><td>1 VALIDA</td><td>Good</td><td>VALIDA</td><td>Valor normal</td></tr>
+    <tr><td>3 OBSOLETA</td><td>Uncertain_LastUsableValue</td><td>OBSOLETA</td><td>Cinza + ícone de relógio</td></tr>
+    <tr><td>4 SEM_CALIBRACAO</td><td>Uncertain_SensorNotAccurate</td><td>SEM_CALIBRACAO</td><td>Âmbar + "calibrar"</td></tr>
+    <tr><td>2 ERRO</td><td>Bad_SensorFailure</td><td>ERRO</td><td>"—" vermelho + alarme</td></tr>
+    <tr><td>0 AUSENTE / sem comunicação</td><td>Bad_NoCommunication</td><td>AUSENTE</td><td>Banner "ESP32 sem comunicação"</td></tr>
+  </tbody>
+</table>
+<p>Esse mapeamento é o ponto central da integração: um sensor desconectado precisa aparecer como <b>ruim</b> no ESP32, no SCADA, no cliente OPC UA e no dashboard, e nunca como o número "0". Esse é um dos ensaios da demonstração final (F02 + I04).</p>
+
+<h2>8. Aplicação de inteligência artificial</h2>
+<p><b>Área de aplicação:</b> manejo de irrigação em cultivo protegido. A IA roda no notebook (nível 4), lê o histórico gravado pelo gateway e publica <b>recomendações</b>. Ela é <b>consultiva por projeto</b>: não escreve em atuadores, e o ESP32 ignora o bloco consultivo nas decisões de proteção (RIA-03). Essa separação mantém a segurança do controle local e deixa a IA ser avaliada com métricas próprias.</p>
+<table>
+  <thead><tr><th style="width:18%">Função</th><th>Entradas</th><th>Método</th><th>Saída</th><th style="width:18%">Métrica de aceite</th></tr></thead>
+  <tbody>
+    <tr><td>Previsão de secagem (RIA-01)</td><td>Série do índice entre irrigações, T, UR, VPD, luz</td><td>Regressão por janela deslizante sobre a curva de secagem (linear/exponencial), com VPD como covariável</td><td>Minutos até o limiar seco; taxa de secagem (‰/h)</td><td>MAE ≤ 30 min em ciclos de teste</td></tr>
+    <tr><td>Detecção de anomalias (RIA-02)</td><td>Δíndice após o pulso, duração da bomba, variância do sensor, clima</td><td>Regras físicas + Isolation Forest (ou z-score robusto)</td><td>Escore 0–100 % e indicações: bomba sem efeito, sensor travado, deriva</td><td>3 falhas provocadas detectadas; falso alarme medido em 24 h</td></tr>
+  </tbody>
+</table>
+<p>A escolha por modelos simples e explicáveis é deliberada: com poucas semanas de dados de uma única planta, modelos complexos não teriam dados suficientes para generalizar. Os trabalhos de referência do grupo (arXiv 2601.13054, 2601.15830 e 2506.11835) mostram arquiteturas semelhantes com ESP32 e decisão crítica na borda. A migração da previsão para o próprio ESP32 (TinyML) é a expansão RX-02.</p>
+
+<h2>9. Testes de unidade como partes da arquitetura</h2>
+<p>Seguindo a orientação da disciplina, cada módulo da arquitetura tem testes que o definem. Os testes <b>U</b> rodam no computador sobre o componente <code>sccp_core</code> (ESP-IDF <i>linux target</i> + Unity), sem energizar cargas. Os testes <b>I</b> verificam integração, <b>F</b> são ensaios físicos de bancada e <b>A</b> avaliam a IA.</p>
+<table>
+  <thead><tr><th style="width:9%">ID</th><th>Verifica</th><th style="width:40%">Critério</th></tr></thead>
+  <tbody>
+    <tr><td>U01</td><td>Calibração do substrato</td><td>Pontos iguais/ausentes rejeitados; índice saturado em 0–1000; sem calibração → SEM_CALIBRACAO</td></tr>
+    <tr><td>U02</td><td>Qualidade e idade</td><td>Falha de driver → ERRO; amostra antiga → OBSOLETA; nunca entra zero na média</td></tr>
+    <tr><td>U03/U04</td><td>Irrigação por pulsos</td><td>Dose, absorção, alvo úmido, tempo máximo, cota diária e LOCKOUT nas bordas</td></tr>
+    <tr><td>U05</td><td>Intertravamento de nível</td><td>Nível baixo bloqueia AUTO e MANUAL; PARAR sempre aceito</td></tr>
+    <tr><td>U06</td><td>Histerese do exaustor</td><td>Uma transição por limiar; tempo mínimo de 60 s; limites incoerentes rejeitados</td></tr>
+    <tr><td>U07</td><td>Fotoperíodo e rampa</td><td>Janela comum, cruzando a meia-noite, igual (desligada) e relógio inválido</td></tr>
+    <tr><td>U08</td><td>Comandos</td><td><code>boot_id</code> errado, sequência repetida (idempotente), duração ausente ou excessiva</td></tr>
+    <tr><td>U09</td><td>VPD</td><td>Três pontos de referência (erro ≤ 0,01 kPa) e qualidade derivada</td></tr>
+    <tr><td>U10–U13</td><td>Boot, contrato Modbus, NVS, IA consultiva</td><td>Saídas seguras; codificação e exceções; CRC e padrões; bloco IA não altera saídas</td></tr>
+    <tr><td>I01–I09</td><td>Integração</td><td>SCADA com simulador e ESP32, queda de rede, telas, alarmes, OPC UA (UaExpert), MQTT (schema), dashboard, histórico, Elipse E3</td></tr>
+    <tr><td>F01–F06</td><td>Bancada</td><td>Boia rompida, sensor removido, LED desconectado, reset com bomba ligada, IHM, log CSV</td></tr>
+    <tr><td>A01–A02</td><td>IA</td><td>MAE da previsão; detecção das falhas provocadas</td></tr>
+  </tbody>
+</table>
+
+<h2>10. Plano de incrementos, responsáveis e riscos</h2>
+<table>
+  <thead><tr><th style="width:15%">Marco</th><th>Entrega demonstrável</th><th style="width:28%">Responsáveis</th></tr></thead>
+  <tbody>
+    <tr><td>M1 · Documentos</td><td>Etapa III (este documento) e Etapa IV (plano de negócios)</td><td>Pedro; revisão de Vitor e Marcos</td></tr>
+    <tr><td>M2 · Bancada base</td><td>Montagem segura, calibração, aquisição com qualidade, estado seguro, Modbus; SCADA com simulador (Conceito B)</td><td>Pedro (hardware), Vitor (firmware), Marcos (SCADA e simulador)</td></tr>
+    <tr><td>M3 · Integração completa</td><td>Controle automático, IHM, telas e alarmes, OPC UA, MQTT, dashboard, histórico (Conceito A)</td><td>Vitor e Marcos; integração com Pedro</td></tr>
+    <tr><td>M4 · IA e banca</td><td>Previsão e anomalias, ensaios F/I/A, relatório final</td><td>Pedro (IA), equipe</td></tr>
+  </tbody>
+</table>
+<p>Os requisitos de cada marco (RF, RI, RIA, RH e RNF) estão em <code>docs/requisitos/REQUISITOS.md</code> e foram convertidos em <i>issues</i> no GitHub. Cada <i>issue</i> traz critérios de aceite e testes associados. O fluxo de trabalho é branch por funcionalidade, PR revisado por outro integrante e documentação atualizada no mesmo PR.</p>
+<table>
+  <thead><tr><th style="width:28%">Risco</th><th style="width:12%">Impacto</th><th>Mitigação</th></tr></thead>
+  <tbody>
+    <tr><td>Bomba alimentada com 19 V (fonte do notebook) e limitada só por duty cycle</td><td>Alto</td><td>Buck de 9 V como limite físico, MOSFET <i>logic-level</i>, diodo de roda livre, pull-down no gate (RH-01)</td></tr>
+    <tr><td>Calibração da sonda inconsistente entre registros</td><td>Médio</td><td>Protocolo de 3 pontos com N = 30 e hash do firmware (RH-04)</td></tr>
+    <tr><td>DHT22 com deriva de UR</td><td>Médio</td><td>Rota de contingência SHT31 (P2, alternativa 2) sem mudar o contrato</td></tr>
+    <tr><td>Instabilidade do Wi-Fi na bancada</td><td>Médio</td><td>Controle autônomo; contingência Ethernet (P14); alarme de comunicação</td></tr>
+    <tr><td>Integração OPC UA atrasar</td><td>Médio</td><td>Conceito B demonstrável antes; simulador para desenvolvimento paralelo</td></tr>
+    <tr><td>Manipulação de tensão de rede</td><td>Alto</td><td>Proibido no protótipo: LED de 12 V e fonte fechada certificada (RH-02)</td></tr>
+  </tbody>
+</table>
+
+<h2 class="pb">Referências</h2>
+<ul class="small" style="font-size:9pt">
+  <li>ESPRESSIF SYSTEMS. <i>ESP-IDF Programming Guide</i> (v6.1): ADC Oneshot e calibração, LEDC, RMT, NVS, esp-modbus. Disponível em: docs.espressif.com. Acesso em: 18 nov. 2026.</li>
+  <li>IEC. <i>IEC 62264 (ISA-95) — Enterprise-control system integration</i>. Genebra: IEC.</li>
+  <li>IEC. <i>IEC 62541 — OPC Unified Architecture</i>. Genebra: IEC. OPC Foundation: opcfoundation.org.</li>
+  <li>KANDA, G. B.; SOUZA, R. O.; HELD, M. S. B. Matriz morfológica e biomimética: geração de alternativas em design. <i>Projética</i>, Londrina, v. 9, n. 1, p. 53–68, 2018. DOI: 10.5433/2236-2207.2018v9n1p53.</li>
+  <li>MEISSNER, R. <i>et al.</i> A new model system for tomato genetics. <i>The Plant Journal</i>, v. 12, n. 6, p. 1465–1472, 1997.</li>
+  <li>MODBUS ORGANIZATION. <i>MODBUS Application Protocol Specification V1.1b3</i>; <i>MODBUS Messaging on TCP/IP Implementation Guide V1.0b</i>. Disponível em: modbus.org.</li>
+  <li>OASIS. <i>MQTT Version 5.0</i>. OASIS Standard, 2019.</li>
+  <li>RITCHEY, T. Problem structuring using computer-aided morphological analysis. <i>Journal of the Operational Research Society</i>, v. 57, p. 792–801, 2006.</li>
+  <li>SCADA-LTS. Repositório e wiki oficiais. Disponível em: github.com/SCADA-LTS/Scada-LTS. ScadaBR: scadabr.org. Elipse Software: elipse.com.br. Acesso em: 18 nov. 2026.</li>
+  <li>SCOTT, J. W.; HARBAUGH, B. K. <i>Micro-Tom: a miniature dwarf tomato</i>. Florida Agricultural Experiment Station, Circular S-370, 1989.</li>
+  <li>Calibration of Low-Cost Capacitive Soil Moisture Sensors for Irrigation Management Applications. <i>Sensors</i> (MDPI), v. 25, n. 2, 343, 2025. DOI: 10.3390/s25020343.</li>
+  <li>Artigos de referência do grupo (arXiv): 2601.13054 (TinyML para irrigação de precisão com ESP32); 2601.15830 (monitoramento e irrigação IoT com análise em nuvem); 2506.11835 (irrigação autônoma com IoT e IA).</li>
+  <li>ENDO, W. <i>Oficina de Integração 2</i>: diretrizes, roteiro das Etapas I–IV e material de matriz morfológica. Moodle UTFPR, 2026.</li>
+</ul>
+
+<h2>Apêndice A — Pinagem e montagem (Wokwi)</h2>
+<p>O arquivo <code>hardware/wokwi/diagram.json</code> reproduz esta pinagem no simulador Wokwi, com as cargas representadas por LEDs, e serve de guia de montagem. Os circuitos de potência reais (MOSFET, diodo, bucks e fusíveis) estão em <code>docs/hardware/PINAGEM.md</code>.</p>
+<table>
+  <thead><tr><th style="width:10%">GPIO</th><th>Função</th><th style="width:20%">Tipo</th><th style="width:34%">Observação</th></tr></thead>
+  <tbody>
+    <tr><td>34</td><td>Sonda capacitiva de substrato (AOUT)</td><td>ADC1_CH6 (só entrada)</td><td>Mantido da bancada atual</td></tr>
+    <tr><td>35</td><td>LDR (confirmação de luz)</td><td>ADC1_CH7 (só entrada)</td><td>Módulo LDR, saída analógica</td></tr>
+    <tr><td>32</td><td>Potenciômetro de manutenção</td><td>ADC1_CH4</td><td>Ativo só em MAINTENANCE</td></tr>
+    <tr><td>4</td><td>DS18B20 — temperatura do substrato</td><td>1-Wire</td><td>Pull-up de 4,7 kΩ para 3,3 V</td></tr>
+    <tr><td>16</td><td>DHT22 — temperatura e UR do ar</td><td>1 fio</td><td>Pull-up de 10 kΩ (módulo)</td></tr>
+    <tr><td>21 / 22</td><td>I2C SDA / SCL — OLED 0x3C</td><td>I2C</td><td>Expansões: SHT31, BH1750</td></tr>
+    <tr><td>14</td><td>Boia do reservatório</td><td>Entrada com pull-up</td><td>Fechado = água OK; aberto = nível baixo</td></tr>
+    <tr><td>13</td><td>Botão local (tela / ACK)</td><td>Entrada com pull-up</td><td>Toque curto / 3 s</td></tr>
+    <tr><td>25</td><td>PWM da bomba → gate do MOSFET</td><td>LEDC ch0, 5 kHz</td><td>Pull-down de 10 kΩ externo</td></tr>
+    <tr><td>26</td><td>PWM de dimerização do LED</td><td>LEDC ch1, 1 kHz</td><td>MOSFET do LED de 12 V</td></tr>
+    <tr><td>27</td><td>Relé 1 — exaustor</td><td>Saída digital</td><td>Carga no contato NA</td></tr>
+    <tr><td>33</td><td>Relé 2 — habilitação do LED</td><td>Saída digital</td><td>Carga no contato NA</td></tr>
+    <tr><td>17</td><td>Buzzer de alarme</td><td>Saída digital</td><td>Via transistor</td></tr>
+    <tr><td>5, 18, 19, 23, 36, 15</td><td>Reservados: LoRa SX1276 (VSPI, DIO0, RST)</td><td>—</td><td>Expansão RX-01</td></tr>
+    <tr><td>12</td><td><b>Não usar</b> (pino de <i>strapping</i> da tensão da flash)</td><td>—</td><td>Nível alto no boot impede a inicialização</td></tr>
+  </tbody>
+</table>
+</body>
+</html>

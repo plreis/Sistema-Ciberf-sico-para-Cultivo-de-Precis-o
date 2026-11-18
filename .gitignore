@@ -1,0 +1,38 @@
+# ESP-IDF
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ruff_cache/
+# Node / Node-RED
+node_modules/
+.node-red/
+*_cred.json
+# Dados locais e bancos
+*.sqlite3
+*.db
+# Segredos (nunca versionar)
+.env
+.env.*
+*.pem
+*.key
+secrets*
+# Material de terceiros / Moodle (não redistribuir; manter só localmente)
+Curso_*
+*Moodle*
+artigo_mat_morf.pdf
+canva_modelo.pdf
+referencias/*.pdf
+# Workspace local / cópias antigas
+.metadata/
+Precision_Farm_PVT/
+arquivo/
+# SO / IDE
+.DS_Store
+.idea/
+*.swp

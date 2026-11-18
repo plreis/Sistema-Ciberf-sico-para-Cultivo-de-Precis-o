@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>SCCP — Etapa IV: Plano de negócios inicial</title>
+<link rel="stylesheet" href="../estilo_entrega.css">
+</head>
+<body>
+
+<section class="capa">
+  <div class="topo">
+    <img src="../logo_utfpr.png" alt="UTFPR">
+    <div class="inst">Universidade Tecnológica Federal do Paraná<br>Engenharia de Computação<br>Oficina de Integração 2 — Automação de Sistemas Industriais</div>
+  </div>
+  <div class="meio">
+    <h1>Sistema Ciberfísico para Cultivo de Precisão (SCCP)</h1>
+    <div class="sub">Etapa IV — Plano de negócios inicial, com Business Model Canvas e Lean Canvas</div>
+    <p class="resumo">O SCCP vende <b>controle e automação</b> para quem cultiva em ambiente protegido. Não vende luminária. O mercado de cultivo indoor gasta muito em iluminação, com grande dispersão de preço por watt entre painéis, enquanto a automação disponível ou prende o usuário ao ecossistema de um fabricante, ou custa preço de equipamento profissional importado. A proposta é um controlador nacional, <b>agnóstico de marca de LED</b>, com controle local e <b>protocolos industriais abertos</b> (Modbus TCP, OPC UA e MQTT), oferecido também como kit didático de Indústria 4.0.</p>
+    <img class="hero" src="figuras/prototipo_sccp_box.png" alt="Ilustração conceitual da SCCP Box">
+  </div>
+  <div class="rodape">
+    <div><b>Equipe</b>Pedro Lucas dos Reis Silva — RA 2272040<br>Vitor Hugo Leite Arruda de Oliveira — RA 2408880<br>Marcos Tadao Shoji — RA 2374200</div>
+    <div><b>Professor</b>Prof. Wagner Endo<br><b style="margin-top:6pt">Data</b>18 de novembro de 2026<br><b style="margin-top:6pt">Natureza</b>Plano inicial: valores estimados, hipóteses a validar</div>
+  </div>
+</section>
+
+<section class="pb toc">
+  <h2>Sumário</h2>
+  <ol>
+    <li><span>Parte I — Modelos de planejamento: BMC × Lean Canvas</span></li>
+    <li><span>&nbsp;&nbsp;I.1 Modelos de plano de negócios pesquisados</span></li>
+    <li><span>&nbsp;&nbsp;I.2 Diferenças práticas entre o BMC e o Lean Canvas</span></li>
+    <li><span>&nbsp;&nbsp;I.3 Lean Canvas do SCCP</span></li>
+    <li><span>&nbsp;&nbsp;I.4 Business Model Canvas do SCCP</span></li>
+    <li><span>Parte II — Plano de negócios (roteiro da disciplina)</span></li>
+    <li><span>&nbsp;&nbsp;1. Modelagem do negócio · 2. Resumo · 3. Descrição do modelo de negócio</span></li>
+    <li><span>&nbsp;&nbsp;4. Análise do público-alvo · 5. Análise de mercado e concorrência</span></li>
+    <li><span>&nbsp;&nbsp;6. Metas e objetivos · 7. Plano operacional · 8. Plano financeiro</span></li>
+    <li><span>&nbsp;&nbsp;9. Relação com o usuário · 10. Parcerias e colaborações · 11. Cronograma · 12. Referências</span></li>
+  </ol>
+  <div class="note"><b>Premissas.</b> Os preços de concorrentes vêm de páginas de varejo consultadas em 18/11/2026 e mudam com frequência. As conversões para reais usam R$ 5,50/US$, imposto de importação de 60 % com dedução de US$ 20 (compras internacionais acima de US$ 50) e ICMS de 17 % por dentro, sem frete. Os custos do SCCP são estimativas para um lote de 50 unidades e serão substituídos por cotações. Nenhum número deste plano é resultado de venda ou de pesquisa com clientes já realizada: são <b>hipóteses explícitas</b>, e a seção 6 diz como validá-las.</div>
+</section>
+
+<h2 class="pb">Parte I — Modelos de planejamento: BMC × Lean Canvas</h2>
+<h3>I.1 Modelos de plano de negócios pesquisados</h3>
+<table>
+  <thead><tr><th style="width:17%">Modelo</th><th>O que é</th><th style="width:22%">Melhor uso</th><th style="width:22%">Limitação</th></tr></thead>
+  <tbody>
+    <tr><td><b>Plano de negócios tradicional</b> (narrativo; roteiros como o do SEBRAE e o da disciplina)</td><td>Documento textual extenso: sumário executivo, mercado, marketing, operação, finanças e cronograma</td><td>Captar recursos, formalizar e justificar decisões para terceiros (banca, investidor, edital)</td><td>Demorado e rapidamente desatualizado em fase de incerteza</td></tr>
+    <tr><td><b>Business Model Canvas</b> (Osterwalder; Pigneur, 2010)</td><td>Quadro de 9 blocos que descreve como a organização cria, entrega e captura valor</td><td>Visão sistêmica da operação: parceiros, atividades, recursos e ecossistema</td><td>Pressupõe que o problema e o cliente já são conhecidos</td></tr>
+    <tr><td><b>Lean Canvas</b> (Maurya, 2012)</td><td>Adaptação do BMC para startups: troca 4 blocos por Problema, Solução, Métricas-chave e Vantagem injusta</td><td>Explicitar e priorizar hipóteses de risco antes de construir em escala</td><td>Pouco detalhe de operação e parcerias; criticado como simplificado demais</td></tr>
+    <tr><td><b>Value Proposition Canvas</b> (Osterwalder <i>et al.</i>, 2014)</td><td>Zoom em dois blocos do BMC: perfil do cliente (tarefas, dores, ganhos) × mapa de valor</td><td>Ajustar a oferta a um segmento específico</td><td>Não cobre custos, receitas nem operação</td></tr>
+  </tbody>
+</table>
+
+<h3>I.2 Diferenças práticas entre o BMC e o Lean Canvas</h3>
+<p>Os dois quadros têm nove blocos e parecem iguais à primeira vista (Figura do material da disciplina, Endo, 2026). A diferença está na <b>pergunta que cada um responde</b>. O BMC pergunta "como este negócio funciona?". O Lean Canvas pergunta "quais hipóteses podem matar este negócio e como testá-las primeiro?". Maurya trocou os blocos que, numa startup, ainda não se conhecem (parceiros, atividades, recursos, relacionamento) por blocos que obrigam a explicitar o risco.</p>
+<table>
+  <thead><tr><th style="width:24%">Bloco do BMC</th><th style="width:24%">Bloco do Lean Canvas</th><th>Consequência prática</th></tr></thead>
+  <tbody>
+    <tr><td>Parceiros-chave</td><td><b>Problema</b> (+ alternativas existentes)</td><td>Começa pelos 3 principais problemas do cliente e pelo que ele usa hoje. Parcerias só fazem sentido depois.</td></tr>
+    <tr><td>Atividades-chave</td><td><b>Solução</b></td><td>Lista o mínimo de funcionalidades que resolve cada problema e evita "construir tudo".</td></tr>
+    <tr><td>Recursos-chave</td><td><b>Métricas-chave</b></td><td>Define os números que mostram tração (ativação, retenção, receita), não os ativos.</td></tr>
+    <tr><td>Relacionamento com clientes</td><td><b>Vantagem injusta</b></td><td>Força a responder "o que não pode ser copiado ou comprado facilmente?".</td></tr>
+    <tr><td>Proposta de valor</td><td>Proposta única de valor (PUV)</td><td>Uma frase clara de diferenciação, mais um "conceito de alto nível" (analogia).</td></tr>
+    <tr><td>Segmentos, Canais, Custos, Receitas</td><td>Mantidos (com "early adopters")</td><td>O Lean Canvas pede os <i>early adopters</i>, quem compra primeiro, dentro do segmento.</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th style="width:22%">Aspecto prático</th><th>Business Model Canvas</th><th>Lean Canvas</th></tr></thead>
+  <tbody>
+    <tr><td>Estágio ideal</td><td>Negócio existente ou com produto validado; inovação de modelo</td><td>Ideia ou protótipo em alta incerteza (nosso caso hoje)</td></tr>
+    <tr><td>Foco</td><td>Infraestrutura, oferta, cliente e viabilidade financeira (legenda de cores do material da disciplina)</td><td>Problema, risco e aprendizado validado</td></tr>
+    <tr><td>Ordem de preenchimento</td><td>Livre, normalmente pelo cliente e pela proposta de valor</td><td>Prescrita: 1 Problema, 2 Segmentos, 3 PUV, 4 Solução, 5 Vantagem, 6 Receitas, 7 Custos, 8 Métricas, 9 Canais</td></tr>
+    <tr><td>Saída esperada</td><td>Retrato coerente do negócio para planejar a operação</td><td>Lista priorizada de hipóteses e experimentos</td></tr>
+    <tr><td>Revisão</td><td>Quando a estratégia muda</td><td>A cada ciclo de experimento (semanal/quinzenal)</td></tr>
+    <tr><td>Armadilha comum</td><td>Preencher com desejos, sem evidência</td><td>Tratá-lo como plano completo e esquecer a operação</td></tr>
+  </tbody>
+</table>
+<div class="note"><b>Como o SCCP usa cada modelo.</b> O <b>Lean Canvas</b> guia a fase atual: protótipo com hipóteses sobre o problema do cultivador e do professor de automação. O <b>BMC</b> descreve a operação que pretendemos ter depois da validação: parceiros como growshops, escolas e fabricação de PCB. O <b>plano textual de 12 itens</b> (Parte II), exigido pela disciplina, traduz os dois quadros em narrativa, metas e números. Os três são complementares, e não alternativas.</div>
+
+<section class="paisagem">
+<h3>I.3 Lean Canvas do SCCP</h3>
+<div class="canvas lean">
+  <div class="c pr"><h5><span class="n">1</span>Problema</h5><ul>
+    <li>Regar "no olho" ou por timer causa excesso ou falta de água, o que prejudica a planta (no tomate, ligado à podridão apical).</li>
+    <li>Automação de grow fechada em um ecossistema: o controlador só funciona com o LED/exaustor da mesma marca e depende de app/nuvem.</li>
+    <li>Escolas de automação não têm uma planta didática barata que exercite SCADA, OPC UA e IIoT com um processo real.</li></ul>
+    <h5 style="margin-top:5pt">Alternativas atuais</h5><ul><li>Timers de tomada e de irrigação; controladores importados (AC Infinity, Spider Farmer, TrolMaster); montagem DIY com Arduino/ESP sem suporte; bancadas didáticas industriais caras.</li></ul></div>
+  <div class="c so"><h5><span class="n">4</span>Solução</h5><ul>
+    <li>Controlador ESP32 com irrigação por pulsos e bloqueios de segurança.</li>
+    <li>Clima (T/UR/VPD) e luz com rampa, para qualquer LED dimerizável ou chaveável.</li>
+    <li>Modbus TCP, OPC UA e MQTT de fábrica; histórico e IA consultiva.</li></ul></div>
+  <div class="c km"><h5><span class="n">8</span>Métricas-chave</h5><ul>
+    <li>Instalações ativas após 30 dias</li><li>Irrigações sem intervenção manual por semana</li><li>Alarmes reais × falsos</li><li>Água aplicada/planta (medida)</li><li>Conversão demo → pedido</li></ul></div>
+  <div class="c uv"><h5><span class="n">3</span>Proposta única de valor</h5>
+    <p style="text-align:left"><b>"Automação de cultivo com nível de indústria, para qualquer luminária, sem depender de nuvem."</b></p>
+    <p style="text-align:left"><i>Conceito de alto nível:</i> "o CLP do cultivador doméstico".</p></div>
+  <div class="c ua"><h5><span class="n">5</span>Vantagem injusta</h5><ul>
+    <li>Protocolos industriais abertos + documentação aberta: integra com SCADA, o que os concorrentes de grow não anunciam.</li>
+    <li>Origem acadêmica (UTFPR): conteúdo didático e credibilidade técnica.</li></ul></div>
+  <div class="c chn"><h5><span class="n">9</span>Canais</h5><ul>
+    <li>Loja própria + marketplace</li><li>Growshops e lojas de hidroponia (revenda)</li><li>Feiras e conteúdo técnico (YouTube, fóruns)</li><li>Venda direta a escolas técnicas</li></ul></div>
+  <div class="c cs"><h5><span class="n">2</span>Segmentos de clientes</h5><ul>
+    <li><b>S1</b> Cultivador doméstico avançado (hortaliças, pimentas, tomates, microverdes)</li>
+    <li><b>S2</b> Pequeno produtor de mudas/microverdes em ambiente protegido</li>
+    <li><b>S3</b> Escolas técnicas e cursos de automação/engenharia</li></ul>
+    <h5 style="margin-top:5pt">Early adopters</h5><ul><li>Cultivadores que já têm tenda e LED e montaram automação DIY; professores de automação industrial.</li></ul></div>
+  <div class="c co"><h5><span class="n">7</span>Estrutura de custos</h5><ul>
+    <li>Componentes e PCB (≈ R$ 270/controlador, lote de 50)</li><li>Homologação Anatel (produto com Wi-Fi)</li><li>Marketing de conteúdo, contabilidade, pró-labore (≈ R$ 3.030/mês)</li></ul></div>
+  <div class="c rs"><h5><span class="n">6</span>Fontes de receita</h5><ul>
+    <li>SCCP Controlador R$ 690 · SCCP Box R$ 1.590 · Kit Didático R$ 2.490</li><li>SCCP Insights (opcional): R$ 14,90/mês para dashboard remoto e alertas da IA</li></ul></div>
+</div>
+<p class="caption">Figura 1 — Lean Canvas do SCCP (os números indicam a ordem de preenchimento de Maurya).</p>
+</section>
+
+<section class="paisagem pb">
+<h3>I.4 Business Model Canvas do SCCP</h3>
+<div style="display:flex;gap:14pt;font-size:8.8pt;margin:2pt 0 6pt;color:#334155"><span><i style="display:inline-block;width:11pt;height:9pt;background:#e9f6ee;border:1px solid #94a3b8;margin-right:4pt"></i>foco no cliente</span><span><i style="display:inline-block;width:11pt;height:9pt;background:#e8eefa;border:1px solid #94a3b8;margin-right:4pt"></i>viabilidade financeira</span><span><i style="display:inline-block;width:11pt;height:9pt;background:#fff4e0;border:1px solid #94a3b8;margin-right:4pt"></i>infraestrutura</span><span><i style="display:inline-block;width:11pt;height:9pt;background:#fdecea;border:1px solid #94a3b8;margin-right:4pt"></i>oferta</span></div>
+<div class="canvas bmc">
+  <div class="c kp tag-infra"><h5>Parceiros-chave</h5><ul>
+    <li>Fabricantes de PCB e montagem SMD</li><li>Distribuidores de componentes</li><li>Growshops e lojas de hidroponia (revenda)</li><li>UTFPR: laboratórios e incubadora</li><li>Escolas técnicas (pilotos didáticos)</li><li>Agrônomos parceiros (parâmetros de cultivo)</li><li>Comunidades open source (SCADA-LTS, Node-RED)</li></ul></div>
+  <div class="c ka tag-infra"><h5>Atividades-chave</h5><ul>
+    <li>P&amp;D de firmware e integração</li><li>Montagem final e teste 100 % funcional</li><li>Conteúdo técnico e didático</li><li>Suporte e comunidade</li></ul></div>
+  <div class="c kr tag-infra"><h5>Recursos-chave</h5><ul>
+    <li>Firmware, contratos de integração e IA</li><li>Bancada de teste automatizada</li><li>Equipe de engenharia de computação</li><li>Marca e documentação</li></ul></div>
+  <div class="c vp tag-oferta"><h5>Proposta de valor</h5><ul>
+    <li>Irrigação, clima e luz automatizados com proteção local (funciona sem internet)</li>
+    <li>Compatível com qualquer LED dimerizável/chaveável: o cliente mantém o equipamento que já tem</li>
+    <li>Integração industrial: Modbus TCP, OPC UA, MQTT</li>
+    <li>Dados do cliente são do cliente (exportação CSV)</li>
+    <li>Kit didático pronto para ensinar SCADA e IIoT com processo real</li></ul></div>
+  <div class="c cr tag-cliente"><h5>Relacionamento</h5><ul>
+    <li>Autoatendimento com documentação aberta</li><li>Comunidade (fórum/Discord)</li><li>Suporte técnico por chamado</li><li>Treinamento para escolas</li></ul></div>
+  <div class="c ch tag-cliente"><h5>Canais</h5><ul>
+    <li>Loja online própria e marketplace</li><li>Revenda em growshops</li><li>Venda consultiva a instituições</li><li>Conteúdo e demonstrações</li></ul></div>
+  <div class="c cs tag-cliente"><h5>Segmentos de clientes</h5><ul>
+    <li>S1 Cultivador doméstico avançado</li><li>S2 Pequeno produtor (mudas, microverdes, hortaliças)</li><li>S3 Instituições de ensino de automação e engenharia</li></ul></div>
+  <div class="c co tag-fin"><h5>Estrutura de custos</h5><ul>
+    <li>Variáveis: componentes, PCB, gabinete, embalagem, tributos (Simples), taxas de pagamento, garantia</li>
+    <li>Fixos: contabilidade, infraestrutura, marketing, ferramentas, pró-labore</li>
+    <li>Investimento: homologação Anatel, protótipos de PCB, estoque inicial</li></ul></div>
+  <div class="c rs tag-fin"><h5>Fontes de receita</h5><ul>
+    <li>Venda de hardware: Controlador, Box, Kit Didático</li>
+    <li>Assinatura opcional SCCP Insights (dashboard remoto + IA)</li>
+    <li>Serviços: instalação e treinamento para escolas e pequenos produtores</li></ul></div>
+</div>
+<p class="caption">Figura 2 — Business Model Canvas do SCCP. Cores conforme a legenda do material da disciplina: verde = foco no cliente; azul = viabilidade financeira; laranja = infraestrutura; vermelho = oferta.</p>
+</section>
+
+<h2 class="pb">Parte II — Plano de negócios</h2>
+<h3>1. Modelagem do negócio</h3>
+<p>O modelo foi construído em duas camadas. O <b>Lean Canvas</b> (Figura 1) registra as hipóteses de risco: o problema de irrigação e de ecossistema fechado, os <i>early adopters</i> e a vantagem dos protocolos abertos. O <b>BMC</b> (Figura 2) descreve a operação-alvo. A lógica econômica é a de um <b>produto de hardware com margem saudável e serviço opcional</b>. O hardware se paga na venda. A assinatura é opcional e não é condição para o produto funcionar, uma escolha deliberada contra o aprisionamento em nuvem praticado por parte do mercado.</p>
+<p>A tese central é de posicionamento. No cultivo indoor, o gasto e o marketing se concentram na <b>luminária</b>, e a "inteligência" é vendida como acessório do ecossistema de cada marca. O SCCP inverte isso: <b>vendemos a inteligência e deixamos a luminária para o cliente escolher</b>. Um controlador agnóstico de marca, com protocolos industriais, atende tanto o cultivador quanto a escola de automação, dois mercados que hoje não conversam.</p>
+
+<h3>2. Resumo</h3>
+<p>O SCCP é um sistema de automação para cultivo em ambiente protegido. O controlador local, baseado em ESP32, mede substrato, clima e luz, comanda irrigação, exaustão e iluminação com intertravamentos e expõe os dados por Modbus TCP, OPC UA e MQTT para supervisão (SCADA), dashboards e IA. O protótipo acadêmico é a <b>SCCP Box</b>, uma caixa de 40 × 40 × 60 cm com um tomateiro Micro-Tom.</p>
+<div class="kpi">
+  <div><b>R$ 690</b><span>preço-alvo do SCCP Controlador</span></div>
+  <div><b>39,7 %</b><span>margem de contribuição estimada do controlador</span></div>
+  <div><b>≈ 11</b><span>controladores/mês para cobrir os custos fixos</span></div>
+  <div><b>≈ 15 meses</b><span>payback do investimento no cenário base</span></div>
+</div>
+<p>O investimento inicial estimado é de <b>R$ 39,4 mil</b>, dominado por homologação Anatel e estoque inicial. No cenário base do primeiro ano de vendas (120 controladores, 36 caixas, 12 kits didáticos e 30 assinantes em média), a receita é de <b>R$ 175,3 mil</b> e o resultado operacional de <b>R$ 31,5 mil</b>. O cenário pessimista (metade do volume) fica perto do equilíbrio, com prejuízo de R$ 2,4 mil. Os números são hipóteses a validar: o próximo passo comercial é o programa de validação da seção 6, e não a produção.</p>
+
+<h3>3. Descrição do modelo de negócio</h3>
+<table>
+  <thead><tr><th style="width:18%">Linha de produto</th><th>Conteúdo</th><th style="width:13%" class="num">Preço-alvo</th><th style="width:22%">Para quem</th></tr></thead>
+  <tbody>
+    <tr><td><b>SCCP Controlador</b></td><td>Controlador ESP32 em gabinete com OLED; sondas de substrato (capacitiva + temperatura), sensor de clima, boia e LDR; 2 saídas a relé (exaustor, habilitação do LED) e 2 saídas PWM de 12 V (bomba, dimerização); firmware com Modbus TCP; manual e projeto SCADA de exemplo</td><td class="num">R$ 690</td><td>S1 e S2, que já têm tenda/estufa e LED</td></tr>
+    <tr><td><b>SCCP Box</b></td><td>Caixa completa para 1 planta: gabinete refletivo, LED full spectrum de 12 V, exaustor, reservatório, bomba e gotejador + controlador</td><td class="num">R$ 1.590</td><td>S1 iniciante; presentes; demonstração</td></tr>
+    <tr><td><b>Kit Didático Indústria 4.0</b></td><td>SCCP Box + roteiros de laboratório (Modbus, SCADA-LTS, OPC UA, MQTT, IA) + 4 h de treinamento docente</td><td class="num">R$ 2.490</td><td>S3 escolas técnicas e universidades</td></tr>
+    <tr><td><b>SCCP Insights</b> (opcional)</td><td>Dashboard remoto, alertas no celular e recomendações da IA hospedadas pela empresa; o controlador continua 100 % funcional sem ele</td><td class="num">R$ 14,90/mês</td><td>S1 e S2 que querem acesso fora de casa</td></tr>
+  </tbody>
+</table>
+<p>O gateway e as integrações (Node-RED, SCADA-LTS, OPC UA e MQTT) usam software livre e são entregues como projetos de exemplo documentados. O cliente pode rodá-los em qualquer computador ou mini-PC da própria rede. A empresa ganha no hardware, no kit didático e no serviço opcional, não em aprisionar dados.</p>
+
+<h3>4. Análise do público-alvo</h3>
+<table>
+  <thead><tr><th style="width:15%">Segmento</th><th>Perfil e dores</th><th style="width:24%">Critério de compra</th><th style="width:20%">Como alcançar</th></tr></thead>
+  <tbody>
+    <tr><td><b>S1</b> Cultivador doméstico avançado</td><td>Cultiva hortaliças, pimentas, tomates, ervas ou microverdes em tenda/armário com LED. Já gastou na luz e perde plantas por rega irregular ou calor. Não quer trocar o equipamento para "ter app". Parte monta automação DIY e para na manutenção.</td><td>Compatibilidade com o que já tem; confiabilidade; preço em reais com suporte local</td><td>Growshops, fóruns, YouTube, marketplace</td></tr>
+    <tr><td><b>S2</b> Pequeno produtor em ambiente protegido</td><td>Viveiros, produtores de microverdes e mudas com bancadas por zona. Precisa de registro (o que foi feito e quando) e de alarmes. Automação profissional é cara e superdimensionada.</td><td>Custo por zona; histórico; alarme de falha; possibilidade de crescer</td><td>Venda consultiva, cooperativas, feiras agro</td></tr>
+    <tr><td><b>S3</b> Instituições de ensino</td><td>Cursos técnicos de automação, mecatrônica e engenharia precisam de planta didática que exercite SCADA, redes industriais, OPC e IIoT, como pedem as diretrizes de disciplinas como esta.</td><td>Aderência ao conteúdo; roteiros prontos; robustez; nota fiscal e garantia</td><td>Contato com coordenações, editais de laboratório, eventos acadêmicos</td></tr>
+  </tbody>
+</table>
+<p>O produto é agnóstico à cultura. O cultivo de espécies cujo plantio depende de autorização legal <b>não é segmento-alvo</b> deste plano. Qualquer uso nesse contexto é responsabilidade do usuário e da regulamentação vigente. Isso é também um risco de imagem considerado na comunicação, que será focada em alimentos, ornamentais e ensino.</p>
+
+<h3>5. Análise de mercado e concorrência</h3>
+<h4>5.1 Tamanho e tendência</h4>
+<p>Estimativas de consultorias para o mercado global de <b>tecnologia para agricultura indoor</b> em 2025 variam de cerca de US$ 12 bilhões a US$ 30 bilhões, com crescimento de 8 % a 10 % ao ano. Para o recorte de <b>controladores de cultivo/iluminação</b>, as estimativas vão de US$ 0,39 bilhão a US$ 1,8 bilhão (Fortune Business Insights, IMARC, Market.us, Market Research Intellect, Marketintelo, 2025–2026). A dispersão mostra que os números têm definições diferentes e servem apenas como ordem de grandeza. No Brasil, a Embrapa estima entre 1.500 e 3.000 hectares em hidroponia (Revista Cultivar, 2025), e o setor de growshops cresce com baixa formalização (Bloomberg Línea). Por isso, o plano adota um <b>dimensionamento de baixo para cima</b> (metas de unidades por canal, seção 8), e não uma fatia de um mercado mal medido.</p>
+<h4>5.2 Concorrentes e alternativas</h4>
+<table>
+  <thead><tr><th style="width:19%">Solução</th><th style="width:20%">Preço observado</th><th style="width:16%">Estimativa no Brasil*</th><th>Observação para o posicionamento do SCCP</th></tr></thead>
+  <tbody>
+    <tr><td>AC Infinity Controller AI+</td><td>US$ 139–169 (varejo EUA)</td><td class="num">R$ 1.340–1.660</td><td>Clima com app Wi-Fi/Bluetooth e "IA"; foco no ecossistema de ventiladores e acessórios da marca</td></tr>
+    <tr><td>Spider Farmer GGS Controller Kit</td><td>US$ 60–70 (loja oficial e varejo)</td><td class="num">R$ 500–610</td><td>Barato, baseado em app; sensores e tomadas do próprio ecossistema; kit de solo vendido à parte</td></tr>
+    <tr><td>TrolMaster Hydro-X Pro (HCS-2)</td><td>US$ 2.190–2.499 (com sensor 4 em 1)</td><td class="num">&gt; R$ 20 mil</td><td>Profissional, completo; preço fora do alcance de S1/S2</td></tr>
+    <tr><td>Growlink</td><td>US$ 499 (controlador de irrigação, revenda) a US$ 4.999 (Core) + plano Pro (≈ US$ 20/mês)</td><td class="num">—</td><td>Recursos de IA e automação dependem de assinatura</td></tr>
+    <tr><td>Inkbird IIC-400 Wi-Fi</td><td>US$ 55,99</td><td class="num">—</td><td>Somente irrigação por tempo (4 zonas), sem sensor de substrato nem clima</td></tr>
+    <tr><td>Temporizadores nacionais</td><td>R$ 120–340 (Magalu)</td><td class="num">—</td><td>Rega por horário, sem realimentação</td></tr>
+    <tr><td>DIY (Arduino/ESP32)</td><td>Componentes ≈ R$ 200–400</td><td class="num">—</td><td>Flexível, mas sem segurança elétrica, documentação nem suporte; é o nosso <i>early adopter</i></td></tr>
+    <tr><td>Priva, Netafim (GrowSphere)</td><td>Projeto sob consulta</td><td class="num">—</td><td>Escala comercial/industrial; não disputa S1</td></tr>
+  </tbody>
+</table>
+<p class="small">* Estimativa da equipe com as premissas do sumário, sem frete. Nas páginas consultadas, a integração anunciada pelos controladores de grow é por aplicativo ou nuvem do fabricante; não identificamos suporte anunciado a Modbus TCP ou OPC UA.</p>
+<h4>5.3 Por que não competir em iluminação</h4>
+<p>O levantamento de anúncios brasileiros mostra grande dispersão de preço entre painéis <i>quantum board</i> de potência nominal parecida: de R$ 87–152 em painéis genéricos de "100 W" de compra internacional a R$ 299 por um painel de 65 W com diodos Samsung LM281B e R$ 764 por um de 120 W com LM301H. Na Europa, a linha Cultilite Orion custa de € 99,40 (100) a € 212,21 (340). Parte da diferença é real: eficiência em µmol/J, qualidade do driver e dissipação. Parte é marca e marketing. Concluímos que: (i) a iluminação é um mercado disputado, com margem concentrada em marca; (ii) o cliente S1 <b>já comprou</b> a luminária; (iii) é na automação que o valor percebido (planta saudável, menos trabalho, dados) não é bem atendido no Brasil. Por isso, o SCCP <b>não vende LED como produto principal</b>: a SCCP Box inclui um LED de 12 V apenas como conveniência.</p>
+<h4>5.4 Diferenciais e ameaças</h4>
+<table>
+  <thead><tr><th>Diferenciais</th><th>Ameaças e respostas</th></tr></thead>
+  <tbody>
+    <tr><td>
+      <ul><li>Agnóstico de marca de LED, exaustor e bomba</li><li>Controle local: funciona sem internet e sem conta</li><li>Protocolos industriais abertos: SCADA, OPC UA, MQTT</li><li>Irrigação por realimentação do substrato, com bloqueios de segurança</li><li>Preço em reais, nota fiscal, suporte em português</li><li>Kit didático que reaproveita o mesmo produto</li></ul></td>
+      <td><ul><li><b>Importados baratos:</b> responder com integração, suporte e o segmento S3, que exige nota e garantia.</li><li><b>Cópia por DIY:</b> a documentação aberta vira comunidade e canal de vendas.</li><li><b>Câmbio e componentes:</b> lista de materiais com segunda fonte; preço revisado por trimestre.</li><li><b>Regulatório (Anatel):</b> usar módulo de rádio homologado e orçar a homologação do produto.</li><li><b>Imagem ligada a cultivos regulados:</b> comunicação focada em alimentos e ensino.</li></ul></td></tr>
+  </tbody>
+</table>
+
+<h3>6. Metas e objetivos</h3>
+<table>
+  <thead><tr><th style="width:16%">Horizonte</th><th>Meta (específica e mensurável)</th><th style="width:26%">Evidência</th></tr></thead>
+  <tbody>
+    <tr><td>Disciplina (dez/2026–fev/2027)</td><td>Protótipo integrado (marcos M2–M4): irrigação, clima e luz automáticos; SCADA, OPC UA, MQTT e IA demonstrados; 30 dias de operação contínua da SCCP Box com o tomateiro</td><td>Relatório final, vídeo, dados do histórico</td></tr>
+    <tr><td>Validação (até jun/2027)</td><td>15 entrevistas com cultivadores (S1/S2) e 5 com professores (S3); 10 pilotos de uso; página de pré-venda com conversão ≥ 5 % das visitas qualificadas</td><td>Roteiros e registros de entrevistas; métricas da página</td></tr>
+    <tr><td>Técnica</td><td>Disponibilidade do controle ≥ 99 % no piloto; zero acionamento indevido da bomba; água por planta medida e comparada com rega por timer na mesma caixa</td><td>Logs, contadores e ensaios comparativos</td></tr>
+    <tr><td>Comercial (1º ano de vendas)</td><td>Cenário base: 120 controladores, 36 caixas, 12 kits, 30 assinantes médios; ≥ 4 instituições de ensino clientes</td><td>Notas fiscais e CRM</td></tr>
+  </tbody>
+</table>
+<table class="keep">
+  <thead><tr><th style="width:8%">#</th><th>Hipótese de maior risco (Lean)</th><th>Experimento</th><th style="width:22%">Critério de sucesso</th></tr></thead>
+  <tbody>
+    <tr><td>H1</td><td>Cultivadores perdem plantas ou tempo com rega irregular e consideram isso um problema que vale pagar para resolver</td><td>15 entrevistas sem mostrar o produto</td><td>≥ 9 relatam o problema nos últimos 6 meses</td></tr>
+    <tr><td>H2</td><td>Ser agnóstico de marca e funcionar sem nuvem é decisivo na compra</td><td>Teste A/B de mensagens na página de pré-venda</td><td>Mensagem "qualquer LED / sem nuvem" com conversão ≥ 1,5× a genérica</td></tr>
+    <tr><td>H3</td><td>Escolas pagam R$ 2.490 por um kit com roteiros de SCADA/OPC UA/IIoT</td><td>5 entrevistas com coordenações + 1 piloto em disciplina</td><td>≥ 2 cartas de intenção</td></tr>
+    <tr><td>H4</td><td>O custo do controlador fica ≤ R$ 300 em lote de 50</td><td>Cotações reais de PCB, componentes e gabinete</td><td>Custo cotado ≤ R$ 300</td></tr>
+  </tbody>
+</table>
+
+<h3>7. Plano operacional</h3>
+<ul>
+  <li><b>Produção:</b> PCB e montagem SMD terceirizadas (lotes de 50). Montagem final, gravação do firmware e <b>teste 100 % funcional</b> na própria bancada, com script que valida o mapa Modbus, as saídas e os sensores. Cada unidade recebe número de série vinculado à versão do firmware e ao relatório de teste.</li>
+  <li><b>Suprimentos:</b> lista de materiais com segunda fonte para itens críticos (módulo ESP32, sensor de clima, relés). Estoque de segurança para 2 meses de vendas.</li>
+  <li><b>Qualidade e segurança:</b> somente baixa tensão (12 V) no produto; fonte externa com certificação compulsória do INMETRO; fusíveis e proteção contra inversão; estado seguro no reset (herdado do projeto acadêmico).</li>
+  <li><b>Regulatório:</b> empresa ME no Simples Nacional; homologação Anatel do produto com rádio Wi-Fi (com módulo já homologado como base); garantia legal de 90 dias (CDC) + 12 meses contratual; dados locais por padrão e, no Insights, consentimento e política conforme a LGPD.</li>
+  <li><b>Logística:</b> envio por Correios/transportadora; embalagem com proteção ESD; manual impresso curto + documentação online.</li>
+  <li><b>Equipe inicial:</b> Pedro (produto, arquitetura e hardware), Vitor (firmware e qualidade), Marcos (integração, software e suporte técnico). Contabilidade terceirizada.</li>
+</ul>
+
+<h3>8. Plano financeiro</h3>
+<h4>8.1 Investimento inicial</h4>
+<table class="keep">
+  <thead><tr><th>Item</th><th class="num" style="width:18%">Valor (R$)</th></tr></thead>
+  <tbody>
+    <tr><td>Homologação Anatel do produto com rádio (estimativa; cotar com organismo certificador)</td><td class="num">10.000</td></tr>
+    <tr><td>Projeto da PCB e 3 rodadas de protótipo</td><td class="num">3.000</td></tr>
+    <tr><td>Estoque inicial: 50 controladores (R$ 270 cada)</td><td class="num">13.500</td></tr>
+    <tr><td>Estoque inicial: 10 caixas sem controlador (R$ 444 cada)</td><td class="num">4.440</td></tr>
+    <tr><td>Identidade visual, site e loja</td><td class="num">2.000</td></tr>
+    <tr><td>Abertura de empresa e registro de marca (INPI)</td><td class="num">1.500</td></tr>
+    <tr><td>Capital de giro / reserva</td><td class="num">5.000</td></tr>
+    <tr><td><b>Total</b></td><td class="num"><b>39.440</b></td></tr>
+  </tbody>
+</table>
+<h4>8.2 Custos fixos mensais</h4>
+<table class="keep">
+  <thead><tr><th>Item</th><th class="num" style="width:18%">R$/mês</th></tr></thead>
+  <tbody>
+    <tr><td>Contabilidade</td><td class="num">350</td></tr>
+    <tr><td>Infraestrutura (domínio, hospedagem, broker de demonstração)</td><td class="num">80</td></tr>
+    <tr><td>Marketing digital e conteúdo</td><td class="num">1.000</td></tr>
+    <tr><td>Ferramentas e licenças</td><td class="num">100</td></tr>
+    <tr><td>Pró-labore (3 sócios, fase inicial)</td><td class="num">1.500</td></tr>
+    <tr><td><b>Total</b> (R$ 36.360/ano)</td><td class="num"><b>3.030</b></td></tr>
+  </tbody>
+</table>
+<h4>8.3 Custo variável e margem de contribuição por produto</h4>
+<p>Custo variável = materiais + embalagem + 19 % do preço (6 % de Simples Nacional, média estimada; 10 % de meios de pagamento/marketplace; 3 % de reserva de garantia). Os materiais do controlador (R$ 270) somam módulo ESP32 (28), PCB montada (45), sensor de clima (38), sonda capacitiva (14), sonda DS18B20 (16), boia (13), LDR (4), OLED (22), relés e MOSFETs (24), conversores DC-DC (18), gabinete e bornes (32) e cabos (16).</p>
+<table class="keep">
+  <thead><tr><th>Produto</th><th class="num">Preço</th><th class="num">Materiais + embalagem</th><th class="num">Custo variável total</th><th class="num">Margem de contribuição</th><th class="num">MC %</th></tr></thead>
+  <tbody>
+    <tr><td>SCCP Controlador</td><td class="num">690,00</td><td class="num">285,00</td><td class="num">416,10</td><td class="num">273,90</td><td class="num">39,7 %</td></tr>
+    <tr><td>SCCP Box</td><td class="num">1.590,00</td><td class="num">754,00</td><td class="num">1.056,10</td><td class="num">533,90</td><td class="num">33,6 %</td></tr>
+    <tr><td>Kit Didático (Box + material + 4 h de treinamento)</td><td class="num">2.490,00</td><td class="num">1.044,00</td><td class="num">1.517,10</td><td class="num">972,90</td><td class="num">39,1 %</td></tr>
+    <tr><td>SCCP Insights (por mês)</td><td class="num">14,90</td><td class="num">2,00</td><td class="num">3,49</td><td class="num">11,41</td><td class="num">76,6 %</td></tr>
+  </tbody>
+</table>
+<h4>8.4 Cenários do primeiro ano de vendas</h4>
+<table class="keep">
+  <thead><tr><th>Cenário</th><th class="num">Controladores</th><th class="num">Caixas</th><th class="num">Kits</th><th class="num">Assinaturas-mês</th><th class="num">Receita (R$)</th><th class="num">Margem total (R$)</th><th class="num">Resultado (R$)</th><th class="num">Payback</th></tr></thead>
+  <tbody>
+    <tr><td>Pessimista (50 %)</td><td class="num">60</td><td class="num">18</td><td class="num">6</td><td class="num">180</td><td class="num">87.642</td><td class="num">33.935</td><td class="num">−2.425</td><td class="num">—</td></tr>
+    <tr><td><b>Base</b></td><td class="num">120</td><td class="num">36</td><td class="num">12</td><td class="num">360</td><td class="num">175.284</td><td class="num">67.871</td><td class="num"><b>31.511</b></td><td class="num">15 meses</td></tr>
+    <tr><td>Otimista (150 %)</td><td class="num">180</td><td class="num">54</td><td class="num">18</td><td class="num">540</td><td class="num">262.926</td><td class="num">101.806</td><td class="num">65.446</td><td class="num">7 meses</td></tr>
+  </tbody>
+</table>
+<p><b>Ponto de equilíbrio:</b> R$ 3.030 ÷ R$ 273,90 ≈ <b>11,1 controladores por mês</b> (ou o equivalente em margem de outros produtos). <b>Fontes de financiamento consideradas:</b> recursos próprios para o protótipo, programas públicos de apoio a empreendimentos inovadores, editais de inovação e o ambiente de incubação da UTFPR. A busca por recursos só ocorre depois da validação das hipóteses H1–H4.</p>
+<p class="small">Sensibilidade: cada R$ 30 a mais no custo do controlador reduz a margem anual do cenário base em R$ 3,6 mil. Uma alta de 20 % no câmbio sobre metade da lista de materiais eleva o custo do controlador em cerca de R$ 27. Os preços serão revistos por trimestre.</p>
+
+<h3>9. Relação com o usuário</h3>
+<ul>
+  <li><b>Primeiro uso guiado:</b> assistente na IHM e no navegador para Wi-Fi, calibração da sonda (seco/saturado) e escolha da cultura (perfis iniciais de tomate, folhosas e microverdes).</li>
+  <li><b>Transparência:</b> todo valor mostra qualidade e idade; cada irrigação fica registrada; o usuário exporta seus dados em CSV a qualquer momento. <b>Os dados são do cliente.</b></li>
+  <li><b>Suporte em camadas:</b> documentação aberta → comunidade → chamado técnico (resposta em 2 dias úteis) → visita/treinamento (S2/S3, pago).</li>
+  <li><b>Ciclo de melhoria:</b> versões de firmware com notas de versão; pesquisa curta após 30 dias de uso; métricas do Lean Canvas acompanhadas mensalmente.</li>
+  <li><b>Educação:</b> para S3, roteiros de laboratório alinhados a SCADA, redes industriais, OPC e IIoT, reaproveitando o conteúdo desenvolvido nesta disciplina.</li>
+</ul>
+
+<h3>10. Parcerias e colaborações</h3>
+<table class="keep">
+  <thead><tr><th style="width:26%">Parceiro</th><th>Contribuição</th><th style="width:28%">Contrapartida</th></tr></thead>
+  <tbody>
+    <tr><td>UTFPR (laboratórios, incubadora, professores)</td><td>Infraestrutura de teste, orientação técnica e de negócio</td><td>Kit didático para uso acadêmico; casos de estudo</td></tr>
+    <tr><td>Growshops e lojas de hidroponia</td><td>Canal de venda e demonstração; retorno direto do cultivador</td><td>Margem de revenda; material de ponto de venda</td></tr>
+    <tr><td>Escolas técnicas (pilotos)</td><td>Validação de H3; roteiros revisados por docentes</td><td>Desconto no piloto; treinamento</td></tr>
+    <tr><td>Agrônomos/técnicos agrícolas</td><td>Perfis de cultivo e limites agronômicos</td><td>Crédito nos perfis; indicação de clientes</td></tr>
+    <tr><td>Fabricação de PCB e distribuidores</td><td>Custo e prazo de produção</td><td>Volume recorrente</td></tr>
+    <tr><td>Comunidades open source (SCADA-LTS, Node-RED)</td><td>Ferramentas de integração sem licença</td><td>Contribuição de exemplos e correções</td></tr>
+  </tbody>
+</table>
+<p class="small">Nenhuma parceria acima está firmada; são alvos de prospecção.</p>
+
+<h3>11. Cronograma</h3>
+<table class="keep">
+  <thead><tr><th style="width:20%">Período</th><th>Atividade</th><th style="width:22%">Marco</th></tr></thead>
+  <tbody>
+    <tr><td>Nov/2026</td><td>Etapa III (matriz e arquitetura) e Etapa IV (este plano)</td><td>M1 — documentos</td></tr>
+    <tr><td>Dez/2026</td><td>Montagem segura, calibração, firmware base, SCADA com simulador</td><td>M2 — bancada base</td></tr>
+    <tr><td>Jan–Fev/2027</td><td>Controle automático, OPC UA, MQTT, dashboard, IA; 30 dias de operação</td><td>M3/M4 — integração e banca</td></tr>
+    <tr><td>Mar–Jun/2027</td><td>Entrevistas (H1–H3), 10 pilotos, cotações (H4), PCB v1</td><td>Decisão de continuidade</td></tr>
+    <tr><td>Jul–Set/2027</td><td>Abertura da empresa, homologação Anatel, lote piloto de 50</td><td>Produto homologado</td></tr>
+    <tr><td>Out–Dez/2027</td><td>Lançamento: loja, revenda, primeiras escolas</td><td>Início do 1º ano de vendas</td></tr>
+  </tbody>
+</table>
+<p class="small">As datas da disciplina (M2–M4) dependem do calendário oficial; as posteriores são planejamento do negócio.</p>
+
+<h3>12. Referências</h3>
+<ul class="small" style="font-size:9pt">
+  <li>ENDO, W. <i>Model Canva — Modelos de planejamento: BMC vs LMC</i>. Material da disciplina Oficina de Integração 2, UTFPR, 2026. Inclui a referência a FOX, G. <i>Ecosystem Strategies</i>, Cranfield University.</li>
+  <li>MAURYA, A. <i>Running Lean: iterate from plan A to a plan that works</i>. 2. ed. Sebastopol: O'Reilly, 2012.</li>
+  <li>OSTERWALDER, A.; PIGNEUR, Y. <i>Business Model Generation</i>. Hoboken: Wiley, 2010.</li>
+  <li>OSTERWALDER, A. <i>et al.</i> <i>Value Proposition Design</i>. Hoboken: Wiley, 2014.</li>
+  <li>IDEASCALE; MIRO; EMERGN. Artigos comparativos Lean Canvas × Business Model Canvas. Acesso em: 18 nov. 2026.</li>
+  <li>AC INFINITY Controller AI+ — páginas de varejo (happyhydro.com, growace.com, growlightcentral.com). Acesso em: 18 nov. 2026.</li>
+  <li>SPIDER FARMER. GGS Grow Room Controller Series. spider-farmer.com. Acesso em: 18 nov. 2026.</li>
+  <li>TROLMASTER Hydro-X Pro HCS-2 — páginas de varejo (forevergreenindoors.com, rightbud.com). Acesso em: 18 nov. 2026.</li>
+  <li>GROWLINK. Loja oficial (shop.growlink.com). Acesso em: 18 nov. 2026.</li>
+  <li>INKBIRD. IIC-400-WIFI 4-zone sprinkler controller. inkbird.com. Acesso em: 18 nov. 2026.</li>
+  <li>IDROINDOOR. Cultilite Orion 100 e Orion 340 Quantum Board. idroindoor.com. Acesso em: 18 nov. 2026.</li>
+  <li>MAGAZINE LUIZA; MERCADO LIVRE. Buscas por "led quantum board" e "temporizador de irrigação". Acesso em: 18 nov. 2026.</li>
+  <li>FORTUNE BUSINESS INSIGHTS; IMARC; MARKET.US; MARKET RESEARCH INTELLECT; MARKETINTELO. Relatórios de mercado de tecnologia para agricultura indoor e controladores de cultivo (2025–2026). Acesso em: 18 nov. 2026.</li>
+  <li>REVISTA CULTIVAR. Produção hidropônica já ocupa até três mil hectares no Brasil. 2025.</li>
+  <li>BLOOMBERG LÍNEA. Descriminalização de maconha para uso pessoal acelera novos negócios no Brasil. Acesso em: 18 nov. 2026.</li>
+  <li>PRIVA; NETAFIM GrowSphere. Páginas institucionais. Acesso em: 17 nov. 2026.</li>
+</ul>
+</body>
+</html>

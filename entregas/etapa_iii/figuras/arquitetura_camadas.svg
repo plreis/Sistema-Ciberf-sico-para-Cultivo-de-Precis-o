@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" width="1400" height="760" font-family="Lato, 'Noto Sans', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f4e79"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4b2d86"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <style>
+      .t{font-size:15px;font-weight:700;fill:#0f172a}
+      .s{font-size:12.5px;fill:#334155}
+      .lv{font-size:13px;font-weight:700}
+      .ld{font-size:11.5px}
+      .el text{font-size:11.5px;fill:#334155;paint-order:stroke;stroke:#ffffff;stroke-width:4px;stroke-linejoin:round}
+      .box{fill:#fff;stroke:#334155;stroke-width:1.2}
+      .key{fill:#fff;stroke:#0f172a;stroke-width:2.2}
+    </style>
+  </defs>
+  <rect width="1400" height="760" fill="#ffffff"/>
+
+  <!-- Faixas -->
+  <rect x="10" y="12" width="1380" height="120" rx="12" fill="#f3eefb" stroke="#8a6fc0"/>
+  <rect x="10" y="144" width="1380" height="150" rx="12" fill="#eaf3fb" stroke="#4f86b8"/>
+  <rect x="10" y="306" width="1380" height="150" rx="12" fill="#e9f6ee" stroke="#4d9a6a"/>
+  <rect x="10" y="468" width="1380" height="138" rx="12" fill="#fdf4e6" stroke="#c9892b"/>
+  <rect x="10" y="618" width="1380" height="130" rx="12" fill="#fbeeee" stroke="#b85450"/>
+
+  <g class="lv">
+    <text x="26" y="44" fill="#4b2d86">Nível 4</text><text x="26" y="62" class="ld" fill="#4b2d86">IIoT, análise</text><text x="26" y="78" class="ld" fill="#4b2d86">e negócio</text>
+    <text x="26" y="176" fill="#1f4e79">Nível 3</text><text x="26" y="194" class="ld" fill="#1f4e79">Supervisão e</text><text x="26" y="210" class="ld" fill="#1f4e79">interoperabilidade</text><text x="26" y="226" class="ld" fill="#1f4e79">(notebook)</text>
+    <text x="26" y="338" fill="#21613a">Nível 2</text><text x="26" y="356" class="ld" fill="#21613a">Controle local</text><text x="26" y="372" class="ld" fill="#21613a">ESP32 · ESP-IDF</text><text x="26" y="388" class="ld" fill="#21613a">FreeRTOS</text>
+    <text x="26" y="500" fill="#7a4a06">Nível 1</text><text x="26" y="518" class="ld" fill="#7a4a06">Instrumentação</text><text x="26" y="534" class="ld" fill="#7a4a06">e atuação</text>
+    <text x="26" y="650" fill="#7d2723">Nível 0</text><text x="26" y="668" class="ld" fill="#7d2723">Processo físico</text>
+  </g>
+
+  <!-- Nível 4 -->
+  <rect class="box" x="200" y="40" width="250" height="66" rx="10"/><text class="t" x="325" y="66" text-anchor="middle">Dashboard IIoT</text><text class="s" x="325" y="88" text-anchor="middle">Node-RED Dashboard · alertas</text>
+  <rect class="box" x="500" y="40" width="250" height="66" rx="10"/><text class="t" x="625" y="66" text-anchor="middle">Broker MQTT</text><text class="s" x="625" y="88" text-anchor="middle">Mosquitto · tópicos sccp/v1/…</text>
+  <rect class="box" x="800" y="40" width="250" height="66" rx="10"/><text class="t" x="925" y="66" text-anchor="middle">Histórico de séries</text><text class="s" x="925" y="88" text-anchor="middle">SQLite (fase 1) · InfluxDB (fase 2)</text>
+  <rect class="box" x="1100" y="40" width="270" height="66" rx="10"/><text class="t" x="1235" y="66" text-anchor="middle">Serviço de IA (Python)</text><text class="s" x="1235" y="88" text-anchor="middle">previsão de secagem · anomalias</text>
+
+  <!-- Nível 3 -->
+  <rect class="box" x="200" y="186" width="250" height="66" rx="10"/><text class="t" x="325" y="212" text-anchor="middle">SCADA-LTS / ScadaBR</text><text class="s" x="325" y="234" text-anchor="middle">sinótico · tendências · alarmes</text>
+  <rect class="key" x="500" y="186" width="250" height="66" rx="10"/><text class="t" x="625" y="212" text-anchor="middle">Gateway de integração</text><text class="s" x="625" y="234" text-anchor="middle">Node-RED · Modbus ↔ OPC UA ↔ MQTT</text>
+  <rect class="box" x="800" y="186" width="250" height="66" rx="10"/><text class="t" x="925" y="212" text-anchor="middle">Servidor OPC UA</text><text class="s" x="925" y="234" text-anchor="middle">nós SCCP/Zona01/… · qualidade</text>
+  <rect class="box" x="1100" y="186" width="270" height="66" rx="10"/><text class="t" x="1235" y="212" text-anchor="middle">Clientes OPC UA</text><text class="s" x="1235" y="234" text-anchor="middle">UaExpert · Elipse E3 (demo)</text>
+
+  <!-- Nível 2 -->
+  <rect class="box" x="300" y="350" width="260" height="66" rx="10"/><text class="t" x="430" y="376" text-anchor="middle">Servidor Modbus TCP</text><text class="s" x="430" y="398" text-anchor="middle">porta 502 · Unit ID 1 · mapa v1</text>
+  <rect class="key" x="640" y="350" width="290" height="66" rx="10"/><text class="t" x="785" y="376" text-anchor="middle">Controle e intertravamentos</text><text class="s" x="785" y="398" text-anchor="middle">máquina de estados · única dona das saídas</text>
+  <rect class="box" x="1000" y="350" width="170" height="66" rx="10"/><text class="t" x="1085" y="376" text-anchor="middle">IHM local</text><text class="s" x="1085" y="398" text-anchor="middle">OLED · botão · buzzer</text>
+  <rect x="1200" y="345" width="175" height="76" rx="10" fill="#fafafa" stroke="#888" stroke-dasharray="6 4"/><text x="1287" y="370" text-anchor="middle" font-size="13.5" font-weight="700" fill="#555">Expansão LoRa</text><text x="1287" y="389" text-anchor="middle" font-size="11.5" fill="#666">nó remoto de zona</text><text x="1287" y="405" text-anchor="middle" font-size="11.5" fill="#666">SX1276 · 915 MHz (fase 3)</text>
+
+  <!-- Nível 1 -->
+  <rect class="box" x="300" y="500" width="330" height="80" rx="10"/><text class="t" x="465" y="526" text-anchor="middle">Sensores</text><text class="s" x="465" y="548" text-anchor="middle">sonda capacitiva · DS18B20 · DHT22</text><text class="s" x="465" y="566" text-anchor="middle">LDR (confirma luz) · boia de nível</text>
+  <rect class="box" x="700" y="500" width="380" height="80" rx="10"/><text class="t" x="890" y="526" text-anchor="middle">Atuadores</text><text class="s" x="890" y="548" text-anchor="middle">bomba 9 V (PWM + MOSFET) · exaustor (relé 1)</text><text class="s" x="890" y="566" text-anchor="middle">LED grow (relé 2 + PWM de dimerização)</text>
+
+  <!-- Nível 0 -->
+  <rect class="box" x="470" y="650" width="460" height="80" rx="10"/><text class="t" x="700" y="676" text-anchor="middle">Caixa de cultivo · 1 tomateiro Micro-Tom</text><text class="s" x="700" y="698" text-anchor="middle">substrato · ar interno · luz · reservatório de água</text><text class="s" x="700" y="716" text-anchor="middle">40 × 40 × 60 cm</text>
+
+  <!-- Ligações -->
+  <g fill="none" stroke-width="1.6">
+    <path d="M400,350 L340,252" stroke="#1f4e79" stroke-width="2.4" marker-start="url(#ab)" marker-end="url(#ab)"/>
+    <path d="M470,350 L590,252" stroke="#1f4e79" stroke-width="2.4" marker-start="url(#ab)" marker-end="url(#ab)"/>
+    <path d="M750,219 L800,219" stroke="#334155" marker-end="url(#a)"/>
+    <path d="M1050,219 L1100,219" stroke="#1f4e79" stroke-width="2" marker-start="url(#ab)" marker-end="url(#ab)"/>
+    <path d="M625,186 L625,106" stroke="#4b2d86" stroke-width="2" marker-start="url(#ap)" marker-end="url(#ap)"/>
+    <path d="M500,73 L450,73" stroke="#334155" marker-end="url(#a)"/>
+    <path d="M750,73 L800,73" stroke="#334155" marker-end="url(#a)"/>
+    <path d="M1050,73 L1100,73" stroke="#334155" marker-end="url(#a)"/>
+    <path d="M1235,40 C1235,18 660,14 640,38" stroke="#4b2d86" stroke-dasharray="6 4" marker-end="url(#ap)"/>
+    <path d="M640,383 L560,383" stroke="#334155" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M930,383 L1000,383" stroke="#334155" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M1200,370 C1120,330 1000,330 930,360" stroke="#888" stroke-dasharray="6 4" marker-end="url(#ag)"/>
+    <path d="M520,500 C540,450 650,440 700,416" stroke="#334155" marker-end="url(#a)"/>
+    <path d="M840,416 L870,500" stroke="#334155" marker-end="url(#a)"/>
+    <path d="M880,580 L800,650" stroke="#334155" marker-end="url(#a)"/>
+    <path d="M560,650 L500,580" stroke="#334155" marker-end="url(#a)"/>
+  </g>
+  <g class="el">
+    <text x="250" y="332" fill="#1f4e79" font-weight="700">Modbus TCP</text>
+    <text x="522" y="332" fill="#1f4e79" font-weight="700">Modbus TCP</text>
+    <text x="1060" y="178" fill="#1f4e79" font-weight="700">OPC UA · 4840</text>
+    <text x="633" y="150" fill="#4b2d86" font-weight="700">MQTT</text>
+    <text x="930" y="27" fill="#4b2d86">recomendações da IA (consultivas)</text>
+    <text x="566" y="374">snapshot</text><text x="566" y="404">comandos</text>
+    <text x="1040" y="327" fill="#777">LoRa P2P</text>
+    <text x="385" y="490">ADC · 1-Wire · GPIO</text>
+    <text x="878" y="488">PWM · níveis lógicos</text>
+    <text x="850" y="642">água · ar · luz</text>
+    <text x="420" y="642">grandezas medidas</text>
+  </g>
+</svg>

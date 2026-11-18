@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "author": "Equipe SCCP - Oficina de Integracao 2 - UTFPR",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+
+    { "type": "wokwi-potentiometer", "id": "sonda_solo_sim", "top": -170, "left": -290, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot_manutencao", "top": -170, "left": -170, "attrs": {} },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr_luz", "top": -60, "left": -380, "rotate": 0, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "boia_reservatorio", "top": 215, "left": -250, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "botao_local", "top": 250, "left": -140, "attrs": { "color": "green", "key": "b", "label": "ACK / tela" } },
+
+    { "type": "board-ds18b20", "id": "ds18b20_substrato", "top": -160, "left": 230, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r_pullup_1wire", "top": -60, "left": 205, "rotate": 90, "attrs": { "value": "4700" } },
+    { "type": "wokwi-dht22", "id": "dht22_ar", "top": -190, "left": 330, "attrs": { "temperature": "24.5", "humidity": "65" } },
+    { "type": "board-ssd1306", "id": "oled_ihm", "top": 30, "left": 250, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-buzzer", "id": "buzzer_alarme", "top": 110, "left": 380, "attrs": { "volume": "0.2" } },
+
+    { "type": "wokwi-resistor", "id": "r_bomba", "top": 320, "left": 60, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led_bomba", "top": 290, "left": 160, "attrs": { "color": "blue", "label": "Bomba PWM" } },
+
+    { "type": "wokwi-relay-module", "id": "rele1_exaustor", "top": 230, "left": 290, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r_exaustor", "top": 200, "left": 480, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led_exaustor", "top": 250, "left": 520, "attrs": { "color": "orange", "label": "Exaustor" } },
+
+    { "type": "wokwi-relay-module", "id": "rele2_iluminacao", "top": 360, "left": 290, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r_luz", "top": 420, "left": 60, "attrs": { "value": "100" } },
+    { "type": "wokwi-led", "id": "led_luz_grow", "top": 400, "left": 560, "attrs": { "color": "purple", "label": "LED grow" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "sonda_solo_sim:VCC", "esp:3V3", "red", [] ],
+    [ "sonda_solo_sim:GND", "esp:GND.2", "black", [] ],
+    [ "sonda_solo_sim:SIG", "esp:D34", "green", [] ],
+
+    [ "pot_manutencao:VCC", "esp:3V3", "red", [] ],
+    [ "pot_manutencao:GND", "esp:GND.2", "black", [] ],
+    [ "pot_manutencao:SIG", "esp:D32", "green", [] ],
+
+    [ "ldr_luz:VCC", "esp:3V3", "red", [] ],
+    [ "ldr_luz:GND", "esp:GND.2", "black", [] ],
+    [ "ldr_luz:AO", "esp:D35", "violet", [] ],
+
+    [ "boia_reservatorio:2", "esp:D14", "cyan", [] ],
+    [ "boia_reservatorio:1", "esp:GND.2", "black", [] ],
+
+    [ "botao_local:1.l", "esp:D13", "green", [] ],
+    [ "botao_local:2.l", "esp:GND.2", "black", [] ],
+
+    [ "ds18b20_substrato:VCC", "esp:3V3", "red", [] ],
+    [ "ds18b20_substrato:GND", "esp:GND.1", "black", [] ],
+    [ "ds18b20_substrato:DQ", "esp:D4", "yellow", [] ],
+    [ "r_pullup_1wire:1", "esp:3V3", "red", [] ],
+    [ "r_pullup_1wire:2", "ds18b20_substrato:DQ", "yellow", [] ],
+
+    [ "dht22_ar:VCC", "esp:3V3", "red", [] ],
+    [ "dht22_ar:GND", "esp:GND.1", "black", [] ],
+    [ "dht22_ar:SDA", "esp:RX2", "orange", [] ],
+
+    [ "oled_ihm:VCC", "esp:3V3", "red", [] ],
+    [ "oled_ihm:GND", "esp:GND.1", "black", [] ],
+    [ "oled_ihm:SDA", "esp:D21", "blue", [] ],
+    [ "oled_ihm:SCL", "esp:D22", "purple", [] ],
+
+    [ "buzzer_alarme:2", "esp:TX2", "magenta", [] ],
+    [ "buzzer_alarme:1", "esp:GND.1", "black", [] ],
+
+    [ "esp:D25", "r_bomba:1", "blue", [] ],
+    [ "r_bomba:2", "led_bomba:A", "blue", [] ],
+    [ "led_bomba:C", "esp:GND.1", "black", [] ],
+
+    [ "rele1_exaustor:VCC", "esp:VIN", "red", [] ],
+    [ "rele1_exaustor:GND", "esp:GND.1", "black", [] ],
+    [ "rele1_exaustor:IN", "esp:D27", "orange", [] ],
+    [ "r_exaustor:1", "esp:3V3", "red", [] ],
+    [ "r_exaustor:2", "led_exaustor:A", "orange", [] ],
+    [ "led_exaustor:C", "rele1_exaustor:NO", "orange", [] ],
+    [ "rele1_exaustor:COM", "esp:GND.1", "black", [] ],
+
+    [ "rele2_iluminacao:VCC", "esp:VIN", "red", [] ],
+    [ "rele2_iluminacao:GND", "esp:GND.1", "black", [] ],
+    [ "rele2_iluminacao:IN", "esp:D33", "purple", [] ],
+    [ "esp:D26", "r_luz:1", "purple", [] ],
+    [ "r_luz:2", "led_luz_grow:A", "purple", [] ],
+    [ "led_luz_grow:C", "rele2_iluminacao:NO", "purple", [] ],
+    [ "rele2_iluminacao:COM", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

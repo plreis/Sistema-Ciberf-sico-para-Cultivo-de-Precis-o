@@ -1,0 +1,7 @@
+# Simulação do firmware SCCP no Wokwi (extensão do VS Code).
+# Caminhos relativos a este arquivo. Compile antes com:
+#   cd ../../firmware && idf.py build
+[wokwi]
+version = 1
+firmware = '../../firmware/build/flasher_args.json'
+elf = '../../firmware/build/sccp.elf'
