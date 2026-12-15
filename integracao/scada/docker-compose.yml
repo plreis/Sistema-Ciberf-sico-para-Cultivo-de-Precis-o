@@ -1,0 +1,14 @@
+services:
+  scadalts:
+    image: scadalts/scadalts:v2.7.8
+    container_name: sccp-scada
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - JAVA_OPTS=-Xmx512m
+    volumes:
+      - scada_data:/tomcat/webapps/ROOT
+
+volumes:
+  scada_data:

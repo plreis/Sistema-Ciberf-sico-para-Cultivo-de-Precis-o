@@ -1,6 +1,6 @@
 # Firmware SCCP (ESP-IDF v6.1)
 
-**Estado atual (baseline, 18/11/2026):** firmware de bancada com 3 tarefas FreeRTOS: leitura (sonda GPIO34 e potenciômetro GPIO32, média de 16 amostras), controle manual da bomba por PWM (GPIO25) e telemetria serial. **Ainda não atende os requisitos v1** e é o ponto de partida do Vitor.
+**Estado atual (15/12/2026):** a baseline perigosa foi substituída por uma inicialização segura. `app_main` desliga GPIO25/27/33 antes de qualquer leitura ou inicialização, publica leitura da sonda por serial e contém o núcleo puro em `components/sccp_core`. O servidor Modbus, NVS, sensores adicionais, controle automático, IHM e Wi-Fi ainda estão pendentes.
 
 Requisitos a implementar: [REQUISITOS §2](../docs/requisitos/REQUISITOS.md#2-firmware-do-esp32--responsável-vitor). Estrutura-alvo (ver Etapa III §6.1):
 

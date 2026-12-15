@@ -16,6 +16,22 @@ Oficina de Integração 2 · Engenharia de Computação · UTFPR · Prof. Wagner
 
 **Suas tarefas estão nas [Issues](../../issues)**, filtradas pela label do seu papel (`firmware`, `integracao`, `hardware`, `ia`, `docs`). Cada issue traz o requisito, os critérios de aceite e os testes que precisam passar. O "como fazer" é com você, desde que os contratos sejam respeitados.
 
+### Progresso entregue no repositório
+
+| Frente | Entregue | Ainda depende de ambiente físico |
+|---|---|---|
+| **Vitor — firmware** | Núcleo puro de configuração, calibração e VPD; saída segura no reset; logs CSV por segundo; testes U09/U01 de referência | Aquisição I2C/1-Wire, máquina de estados completa, servidor Modbus TCP, NVS, OLED e Wi-Fi |
+| **Marcos — integração** | Simulador Modbus v1, testes de contrato, SCADA em Docker, gateway Node-RED/MQTT/OPC UA empacotado | Configuração exportada do SCADA, sessão OPC UA real, broker com credenciais locais, dashboard e histórico |
+
+Comandos rápidos:
+
+```bash
+python -m pytest integracao/testes
+python integracao/simulador/simulador.py --scenario normal
+docker compose -f integracao/scada/docker-compose.yml up -d
+docker compose -f integracao/gateway/docker-compose.yml up -d
+```
+
 ## Entregas acadêmicas
 
 | Etapa | Documento | Situação |

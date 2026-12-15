@@ -1,0 +1,46 @@
+[
+  {
+    "id": "tab-sccp",
+    "type": "tab",
+    "label": "SCCP Gateway",
+    "disabled": false,
+    "info": "ESP32 Modbus -> OPC UA, MQTT, SQLite e dashboard"
+  },
+  {
+    "id": "modbus-client",
+    "type": "modbus-client",
+    "z": "tab-sccp",
+    "name": "ESP32/Simulador",
+    "clienttype": "tcp",
+    "bufferCommands": true,
+    "queueCommands": true,
+    "unit_id": 1,
+    "dataType": "InputRegister",
+    "tcpHost": "127.0.0.1",
+    "tcpPort": "502",
+    "tcpType": "DEFAULT",
+    "tcpReconnectTime": "1000"
+  },
+  {
+    "id": "mqtt-broker",
+    "type": "mqtt-broker",
+    "name": "Mosquitto",
+    "broker": "mosquitto",
+    "port": "1883",
+    "clientid": "sccp-gateway",
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true
+  },
+  {
+    "id": "mqtt-out",
+    "type": "mqtt out",
+    "z": "tab-sccp",
+    "name": "Telemetria",
+    "topic": "sccp/v1/utfpr/zona01/telemetria",
+    "qos": "0",
+    "retain": "false",
+    "broker": "mqtt-broker"
+  }
+]

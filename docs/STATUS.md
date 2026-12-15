@@ -1,5 +1,11 @@
 # Status do projeto — 18/11/2026
 
+## Estado do código — 15/12/2026
+
+- Firmware: componente `sccp_core` criado com validação de bloco, calibração e VPD; `app_main` coloca as saídas em 0 antes da inicialização.
+- Integração: simulador Modbus v1, testes de contrato, Compose do SCADA e pacotes/arquivos base do gateway disponíveis em `integracao/`.
+- O núcleo físico e os ensaios F/I/A ainda exigem bancada, sensores, ESP32 e notebook.
+
 | Frente | Situação | Próximo passo |
 |---|---|---|
 | Etapa III (matriz + arquitetura) | PDF pronto em `entregas/etapa_iii/` | Revisão dos três → **envio no Moodle (atrasada; vencia em 12/11)** |
