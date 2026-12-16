@@ -18,10 +18,18 @@ uma fonte `Modbus/IP` com:
 - polling de `1 s`, timeout de `1 s`;
 - offsets baseados em zero e tipo `Input Register` para os pontos `IR`.
 
-Para validar a conexão, crie o ponto `map_version` como registrador de entrada
-no offset `0`, tipo inteiro sem sinal de 16 bits, multiplicador `1` e aditivo
-`0`. O valor esperado é `100`. O mapa completo, tipos e escalas estão em
-`docs/arquitetura/mapa_modbus_v1.csv`.
+Para cadastrar o mapa completo, importe `integracao/scada/sccp-v1.json` na
+tela **System settings > Import/Export**, usando a área de importação JSON.
+O arquivo contém os 73 pontos do mapa v1: 42 registradores `IR` e 31
+registradores `HR`, com offsets zero-based, tipos, escalas, unidades e
+descrições conforme `docs/arquitetura/mapa_modbus_v1.csv`. A fonte está
+configurada para agrupar leituras contíguas; a leitura de `IR` offset `0`,
+quantidade `42`, foi validada no SCADA e `map_version` retornou `100`.
+
+Todos os pontos estão somente para leitura no SCADA, inclusive os `HR`
+marcados como graváveis no contrato. As gravações do protocolo exigem blocos
+completos via FC16; não habilite escrita individual desses pontos antes de
+implementar uma integração que preserve essa atomicidade.
 
 O simulador não publica a porta `502` no host: ele fica acessível apenas aos
 serviços do mesmo Compose. O MySQL do SCADA também fica restrito à rede interna
