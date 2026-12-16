@@ -18,10 +18,24 @@ Oficina de Integração 2 · Engenharia de Computação · UTFPR · Prof. Wagner
 
 ### Progresso entregue no repositório
 
-| Frente | Entregue | Ainda depende de ambiente físico |
+| Frente | Entregue | Ainda falta / depende de ambiente físico |
 |---|---|---|
 | **Vitor — firmware** | Núcleo puro de configuração/calibração/VPD; saída segura no reset; RF-01 em andamento (16 amostras ADC, conversão `adc_cali`, leitura da calibração NVS e qualidade); testes unitários iniciais | Gravação da calibração (RF-11/14), validação no ESP32 dessa versão, RF-02..15, servidor Modbus, OLED e Wi-Fi |
-| **Marcos — integração** | RI-08 em implementação: modelo do simulador Modbus v1, cenários e testes de contrato | Executar/validar o servidor; RI-01..07 e RI-09 ainda pendentes |
+| **Marcos — integração** | Simulador Modbus v1 implementado e testado; SCADA-LTS em Docker com os 73 pontos do mapa (62 habilitados e 11 registradores somente de escrita desabilitados); alarmes gerais e de qualidade do solo testados | Ver o estado detalhado de RI-01..RI-09 abaixo; validação com o ESP32 físico ainda depende da bancada |
+
+### Integração industrial — estado detalhado
+
+| Requisito | Estado | O que falta para o aceite |
+|---|---|---|
+| **RI-01 — SCADA e mapa Modbus** | Parcial: SCADA-LTS está ativo, mapa v1 importado e leituras verificadas com o simulador. | Repetir a configuração a partir de uma instalação limpa e validar a troca do simulador pelo ESP32 quando houver hardware. |
+| **RI-02 — Telas do SCADA** | Pendente. | Criar e revisar o sinótico, tendências, alarmes/eventos, parâmetros com escrita segura por bloco e confirmação, e diagnóstico. |
+| **RI-03 — Alarmes** | Parcial: `nivel-baixo` acionou o alarme geral e `sensor-falho` acionou o detector de qualidade inválida. | Completar o aceite com registro e reconhecimento desses eventos; provocar e validar timeout da bomba, relógio inválido, luz não confirmada, temperatura fora da faixa e perda de comunicação por mais de 5 s. |
+| **RI-04 — OPC UA** | Pendente; o fluxo Node-RED ainda é um esqueleto. | Implementar polling Modbus, espaço de endereços, qualidade/`SourceTimestamp` e método de comando autenticado; validar leitura, assinatura e rejeição de acesso anônimo. |
+| **RI-05 — MQTT** | Pendente; há arquivos de configuração inicial, mas não o fluxo de publicação validado. | Implementar telemetria, estado e alarmes com autenticação/ACL; validar mensagens pelo JSON Schema e rejeitar clientes anônimos. |
+| **RI-06 — Dashboard** | Pendente. | Criar dashboard somente leitura com indicadores, gráfico de 24 h e alarmes; verificar acesso local e atualização em até 5 s. |
+| **RI-07 — Histórico** | Pendente. | Persistir telemetria em SQLite, exportar CSV e verificar 24 h de dados sem lacunas maiores que 15 s, exceto falhas registradas. |
+| **RI-08 — Simulador** | Implementado e testado: cenários `normal`, `solo-secando`, `nivel-baixo` e `sensor-falho`; 13 testes de integração passaram. | Validar que o comportamento é equivalente ao ESP32 real, alterando apenas o endereço do dispositivo. |
+| **RI-09 — Segundo cliente OPC UA** | Pendente. | Demonstrar a interoperabilidade com Elipse E3 Demo ou outro cliente OPC UA justificado e guardar as evidências da sessão. |
 
 Comandos rápidos:
 
