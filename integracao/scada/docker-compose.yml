@@ -1,4 +1,26 @@
 services:
+  database:
+    image: mysql/mysql-server:8.0.32
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: scadalts
+    command:
+      - --log_bin_trust_function_creators=1
+    expose:
+      - "3306"
+    volumes:
+      - scada_db_data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysqladmin ping -h 127.0.0.1 -uroot -p"$${MYSQL_ROOT_PASSWORD}" --silent
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
   modbus-simulator:
     build:
       context: ../..
@@ -16,13 +38,23 @@ services:
     container_name: sccp-scada
     restart: unless-stopped
     depends_on:
-      - modbus-simulator
+      database:
+        condition: service_healthy
+      modbus-simulator:
+        condition: service_started
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     environment:
       - JAVA_OPTS=-Xmx512m
-    volumes:
-      - scada_data:/tomcat/webapps/ROOT
+    command:
+      - /usr/bin/wait-for-it
+      - --host=database
+      - --port=3306
+      - --timeout=60
+      - --strict
+      - --
+      - /usr/local/tomcat/bin/catalina.sh
+      - run
 
 volumes:
-  scada_data:
+  scada_db_data:
