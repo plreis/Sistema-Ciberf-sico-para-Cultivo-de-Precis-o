@@ -140,7 +140,17 @@
         "slaveMonitor": false,
         "socketMonitor": false
       },
-      "eventDetectors": [],
+      "eventDetectors": [
+        {
+          "xid": "PED_093134",
+          "type": "HIGH_LIMIT",
+          "alarmLevel": "URGENT",
+          "limit": 0,
+          "durationType": "SECONDS",
+          "duration": 0,
+          "alias": "Qualquer alarme ativo"
+        }
+      ],
       "engineeringUnits": "",
       "purgeStrategy": "PERIOD",
       "chartColour": null,
@@ -462,7 +472,17 @@
         "slaveMonitor": false,
         "socketMonitor": false
       },
-      "eventDetectors": [],
+      "eventDetectors": [
+        {
+          "xid": "PED_647547",
+          "type": "HIGH_LIMIT",
+          "alarmLevel": "URGENT",
+          "limit": 1,
+          "durationType": "SECONDS",
+          "duration": 0,
+          "alias": "Qualidade do solo inv\u00e1lida"
+        }
+      ],
       "engineeringUnits": "",
       "purgeStrategy": "PERIOD",
       "chartColour": null,
@@ -2723,12 +2743,12 @@
       "chartRenderer": null,
       "dataSourceXid": "DS_680495",
       "defaultCacheSize": 1,
-      "description": "Boot ID esperado (palavra alta)",
+      "description": "Boot ID esperado (palavra alta) (somente escrita por bloco FC16; leitura indispon\u00edvel no SCADA)",
       "deviceName": "SCCP Modbus Simulator",
       "discardExtremeValues": false,
       "discardHighLimit": 1.7976931348623157e+308,
       "discardLowLimit": -1.7976931348623157e+308,
-      "enabled": true,
+      "enabled": false,
       "eventTextRenderer": {
         "type": "EVENT_NONE"
       },
@@ -2769,12 +2789,12 @@
       "chartRenderer": null,
       "dataSourceXid": "DS_680495",
       "defaultCacheSize": 1,
-      "description": "Boot ID esperado (palavra baixa)",
+      "description": "Boot ID esperado (palavra baixa) (somente escrita por bloco FC16; leitura indispon\u00edvel no SCADA)",
       "deviceName": "SCCP Modbus Simulator",
       "discardExtremeValues": false,
       "discardHighLimit": 1.7976931348623157e+308,
       "discardLowLimit": -1.7976931348623157e+308,
-      "enabled": true,
+      "enabled": false,
       "eventTextRenderer": {
         "type": "EVENT_NONE"
       },
@@ -2815,12 +2835,12 @@
       "chartRenderer": null,
       "dataSourceXid": "DS_680495",
       "defaultCacheSize": 1,
-      "description": "Sequ\u00eancia do comando",
+      "description": "Sequ\u00eancia do comando (somente escrita por bloco FC16; leitura indispon\u00edvel no SCADA)",
       "deviceName": "SCCP Modbus Simulator",
       "discardExtremeValues": false,
       "discardHighLimit": 1.7976931348623157e+308,
       "discardLowLimit": -1.7976931348623157e+308,
-      "enabled": true,
+      "enabled": false,
       "eventTextRenderer": {
         "type": "EVENT_NONE"
       },
@@ -2861,12 +2881,12 @@
       "chartRenderer": null,
       "dataSourceXid": "DS_680495",
       "defaultCacheSize": 1,
-      "description": "Alvo do comando",
+      "description": "Alvo do comando (somente escrita por bloco FC16; leitura indispon\u00edvel no SCADA)",
       "deviceName": "SCCP Modbus Simulator",
       "discardExtremeValues": false,
       "discardHighLimit": 1.7976931348623157e+308,
       "discardLowLimit": -1.7976931348623157e+308,
-      "enabled": true,
+      "enabled": false,
       "eventTextRenderer": {
         "type": "EVENT_NONE"
       },
@@ -2907,12 +2927,12 @@
       "chartRenderer": null,
       "dataSourceXid": "DS_680495",
       "defaultCacheSize": 1,
-      "description": "Opera\u00e7\u00e3o solicitada",
+      "description": "Opera\u00e7\u00e3o solicitada (somente escrita por bloco FC16; leitura indispon\u00edvel no SCADA)",
       "deviceName": "SCCP Modbus Simulator",
       "discardExtremeValues": false,
       "discardHighLimit": 1.7976931348623157e+308,
       "discardLowLimit": -1.7976931348623157e+308,
-      "enabled": true,
+      "enabled": false,
       "eventTextRenderer": {
         "type": "EVENT_NONE"
       },
@@ -2953,12 +2973,12 @@
       "chartRenderer": null,
       "dataSourceXid": "DS_680495",
       "defaultCacheSize": 1,
-      "description": "Dura\u00e7\u00e3o (obrigat\u00f3ria em LIGAR_MANUAL)",
+      "description": "Dura\u00e7\u00e3o (obrigat\u00f3ria em LIGAR_MANUAL) (somente escrita por bloco FC16; leitura indispon\u00edvel no SCADA)",
       "deviceName": "SCCP Modbus Simulator",
       "discardExtremeValues": false,
       "discardHighLimit": 1.7976931348623157e+308,
       "discardLowLimit": -1.7976931348623157e+308,
-      "enabled": true,
+      "enabled": false,
       "eventTextRenderer": {
         "type": "EVENT_NONE"
       },
@@ -2999,12 +3019,12 @@
       "chartRenderer": null,
       "dataSourceXid": "DS_680495",
       "defaultCacheSize": 1,
-      "description": "Duty/dimer em \u2030 para LIGAR_MANUAL (0 = padr\u00e3o)",
+      "description": "Duty/dimer em \u2030 para LIGAR_MANUAL (0 = padr\u00e3o) (somente escrita por bloco FC16; leitura indispon\u00edvel no SCADA)",
       "deviceName": "SCCP Modbus Simulator",
       "discardExtremeValues": false,
       "discardHighLimit": 1.7976931348623157e+308,
       "discardLowLimit": -1.7976931348623157e+308,
-      "enabled": true,
+      "enabled": false,
       "eventTextRenderer": {
         "type": "EVENT_NONE"
       },
@@ -3045,12 +3065,12 @@
       "chartRenderer": null,
       "dataSourceXid": "DS_680495",
       "defaultCacheSize": 1,
-      "description": "Tens\u00e3o da sonda no ponto seco",
+      "description": "Tens\u00e3o da sonda no ponto seco (somente escrita por bloco FC16; leitura indispon\u00edvel no SCADA)",
       "deviceName": "SCCP Modbus Simulator",
       "discardExtremeValues": false,
       "discardHighLimit": 1.7976931348623157e+308,
       "discardLowLimit": -1.7976931348623157e+308,
-      "enabled": true,
+      "enabled": false,
       "eventTextRenderer": {
         "type": "EVENT_NONE"
       },
@@ -3091,12 +3111,12 @@
       "chartRenderer": null,
       "dataSourceXid": "DS_680495",
       "defaultCacheSize": 1,
-      "description": "Tens\u00e3o da sonda no ponto saturado (\u2260 seco)",
+      "description": "Tens\u00e3o da sonda no ponto saturado (\u2260 seco) (somente escrita por bloco FC16; leitura indispon\u00edvel no SCADA)",
       "deviceName": "SCCP Modbus Simulator",
       "discardExtremeValues": false,
       "discardHighLimit": 1.7976931348623157e+308,
       "discardLowLimit": -1.7976931348623157e+308,
-      "enabled": true,
+      "enabled": false,
       "eventTextRenderer": {
         "type": "EVENT_NONE"
       },
@@ -3137,12 +3157,12 @@
       "chartRenderer": null,
       "dataSourceXid": "DS_680495",
       "defaultCacheSize": 1,
-      "description": "Identificador do ensaio de calibra\u00e7\u00e3o",
+      "description": "Identificador do ensaio de calibra\u00e7\u00e3o (somente escrita por bloco FC16; leitura indispon\u00edvel no SCADA)",
       "deviceName": "SCCP Modbus Simulator",
       "discardExtremeValues": false,
       "discardHighLimit": 1.7976931348623157e+308,
       "discardLowLimit": -1.7976931348623157e+308,
-      "enabled": true,
+      "enabled": false,
       "eventTextRenderer": {
         "type": "EVENT_NONE"
       },
@@ -3183,12 +3203,12 @@
       "chartRenderer": null,
       "dataSourceXid": "DS_680495",
       "defaultCacheSize": 1,
-      "description": "Limiar do LDR para luz confirmada",
+      "description": "Limiar do LDR para luz confirmada (somente escrita por bloco FC16; leitura indispon\u00edvel no SCADA)",
       "deviceName": "SCCP Modbus Simulator",
       "discardExtremeValues": false,
       "discardHighLimit": 1.7976931348623157e+308,
       "discardLowLimit": -1.7976931348623157e+308,
-      "enabled": true,
+      "enabled": false,
       "eventTextRenderer": {
         "type": "EVENT_NONE"
       },

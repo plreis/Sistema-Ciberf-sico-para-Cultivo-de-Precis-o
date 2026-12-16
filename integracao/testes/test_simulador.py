@@ -2,11 +2,18 @@ from pymodbus.constants import ExcCodes
 
 from integracao.simulador.model import ILLEGAL_ADDRESS, ILLEGAL_VALUE, SccpSimulator
 from integracao.simulador.modbus_map import validate_modbus_map
-from integracao.simulador.simulador import create_context
+from integracao.simulador.simulador import create_context, parse_args
 
 
 def test_map_matches_v1_required_ranges():
     validate_modbus_map()
+
+
+def test_scenario_defaults_to_environment_and_cli_can_override(monkeypatch):
+    monkeypatch.setenv("SCCP_SIMULATOR_SCENARIO", "nivel-baixo")
+
+    assert parse_args([]).scenario == "nivel-baixo"
+    assert parse_args(["--scenario", "sensor-falho"]).scenario == "sensor-falho"
 
 
 def test_pymodbus_context_exposes_zero_based_contract_offsets():

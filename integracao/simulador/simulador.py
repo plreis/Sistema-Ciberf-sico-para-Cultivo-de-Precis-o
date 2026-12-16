@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import threading
 import time
 
@@ -103,7 +104,7 @@ def run(host: str, port: int, scenario: str) -> None:
     StartTcpServer(context=context, address=(host, port))
 
 
-def main() -> None:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--host", default="127.0.0.1", help="bind address (default: localhost only)"
@@ -114,9 +115,13 @@ def main() -> None:
     parser.add_argument(
         "--scenario",
         choices=["normal", "solo-secando", "nivel-baixo", "sensor-falho"],
-        default="normal",
+        default=os.environ.get("SCCP_SIMULATOR_SCENARIO", "normal"),
     )
-    args = parser.parse_args()
+    return parser.parse_args(argv)
+
+
+def main() -> None:
+    args = parse_args()
     run(args.host, args.port, args.scenario)
 
 

@@ -16,4 +16,4 @@ USER 10001:10001
 EXPOSE 502
 
 ENTRYPOINT ["python", "-m", "integracao.simulador.simulador"]
-CMD ["--host", "0.0.0.0", "--port", "502", "--scenario", "normal"]
+CMD ["--host", "0.0.0.0", "--port", "502"]

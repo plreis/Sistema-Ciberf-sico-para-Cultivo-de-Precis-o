@@ -20,15 +20,18 @@ uma fonte `Modbus/IP` com:
 
 Para cadastrar o mapa completo, importe `integracao/scada/sccp-v1.json` na
 tela **System settings > Import/Export**, usando a área de importação JSON.
-O arquivo contém os 73 pontos do mapa v1: 42 registradores `IR` e 31
+O arquivo preserva as 73 entradas do mapa v1: 42 registradores `IR` e 31
 registradores `HR`, com offsets zero-based, tipos, escalas, unidades e
-descrições conforme `docs/arquitetura/mapa_modbus_v1.csv`. A fonte está
-configurada para agrupar leituras contíguas; a leitura de `IR` offset `0`,
+descrições conforme `docs/arquitetura/mapa_modbus_v1.csv`. Ficam habilitados
+apenas os 62 pontos legíveis (42 `IR` e 20 `HR`); os 11 registradores HR
+somente de escrita ficam desabilitados, pois o contrato não permite lê-los
+via FC03. A fonte agrupa leituras contíguas; a leitura de `IR` offset `0`,
 quantidade `42`, foi validada no SCADA e `map_version` retornou `100`.
 
-Todos os pontos estão somente para leitura no SCADA, inclusive os `HR`
-marcados como graváveis no contrato. As gravações do protocolo exigem blocos
-completos via FC16; não habilite escrita individual desses pontos antes de
+O ponto `alarms` gera evento urgente quando qualquer bit de alarme está ativo;
+`soil_q` gera evento urgente para códigos de qualidade acima de `1`. Todos os
+pontos permanecem não graváveis pelo SCADA. As gravações do protocolo exigem
+blocos completos via FC16; não habilite escrita individual antes de
 implementar uma integração que preserve essa atomicidade.
 
 O simulador não publica a porta `502` no host: ele fica acessível apenas aos
