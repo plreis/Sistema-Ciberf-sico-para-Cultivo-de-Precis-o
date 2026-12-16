@@ -1,6 +1,6 @@
 # Firmware SCCP (ESP-IDF v6.1)
 
-**Estado atual (15/12/2026):** a baseline perigosa foi substituída por uma inicialização segura. `app_main` desliga GPIO25/27/33 antes de qualquer leitura ou inicialização, publica leitura da sonda por serial e contém o núcleo puro em `components/sccp_core`. O servidor Modbus, NVS, sensores adicionais, controle automático, IHM e Wi-Fi ainda estão pendentes.
+**Estado atual (16/12/2026):** RF-01 iniciado: `app_main` desliga GPIO25/27/33 antes de qualquer outra inicialização; a sonda no ADC1_CH6 é lida com média de 16 amostras, convertida para mV via `adc_cali` line fitting e normalizada pela calibração de dois pontos carregada da NVS (`sccp/soil_dry_mv`, `sccp/soil_wet_mv`, `sccp/soil_cal_id`). Sem calibração válida, a qualidade é `SEM_CALIBRACAO`; em falha de aquisição/calibração ADC, a qualidade é `ERRO` e a última amostra numérica é mantida. A amostragem usa período de 1 s. A gravação/atualização da calibração pelo bloco Modbus ainda depende do RF-11.
 
 Requisitos a implementar: [REQUISITOS §2](../docs/requisitos/REQUISITOS.md#2-firmware-do-esp32--responsável-vitor). Estrutura-alvo (ver Etapa III §6.1):
 

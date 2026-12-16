@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 #ifdef __cplusplus
@@ -42,6 +43,7 @@ typedef struct {
 } sccp_calibration_t;
 
 bool sccp_config_is_valid(const sccp_config_t *config, uint16_t effective_revision);
+bool sccp_average_raw(const int *samples, size_t count, int *average);
 int16_t sccp_index_mille_from_mv(uint16_t mv, const sccp_calibration_t *cal);
 double sccp_vpd_kpa(double temperature_c, double relative_humidity_pct);
 bool sccp_calibration_is_valid(const sccp_calibration_t *cal);

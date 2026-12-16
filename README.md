@@ -20,14 +20,14 @@ Oficina de Integração 2 · Engenharia de Computação · UTFPR · Prof. Wagner
 
 | Frente | Entregue | Ainda depende de ambiente físico |
 |---|---|---|
-| **Vitor — firmware** | Núcleo puro de configuração, calibração e VPD; saída segura no reset; logs CSV por segundo; testes U09/U01 de referência | Aquisição I2C/1-Wire, máquina de estados completa, servidor Modbus TCP, NVS, OLED e Wi-Fi |
-| **Marcos — integração** | Simulador Modbus v1, testes de contrato, SCADA em Docker, gateway Node-RED/MQTT/OPC UA empacotado | Configuração exportada do SCADA, sessão OPC UA real, broker com credenciais locais, dashboard e histórico |
+| **Vitor — firmware** | Núcleo puro de configuração/calibração/VPD; saída segura no reset; RF-01 em andamento (16 amostras ADC, conversão `adc_cali`, leitura da calibração NVS e qualidade); testes unitários iniciais | Gravação da calibração (RF-11/14), validação no ESP32 dessa versão, RF-02..15, servidor Modbus, OLED e Wi-Fi |
+| **Marcos — integração** | RI-08 em implementação: modelo do simulador Modbus v1, cenários e testes de contrato | Executar/validar o servidor; RI-01..07 e RI-09 ainda pendentes |
 
 Comandos rápidos:
 
 ```bash
 python -m pytest integracao/testes
-python integracao/simulador/simulador.py --scenario normal
+python -m integracao.simulador.simulador --scenario normal
 docker compose -f integracao/scada/docker-compose.yml up -d
 docker compose -f integracao/gateway/docker-compose.yml up -d
 ```

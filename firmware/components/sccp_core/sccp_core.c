@@ -34,6 +34,24 @@ bool sccp_calibration_is_valid(const sccp_calibration_t *cal)
            cal->cal_id != 0;
 }
 
+bool sccp_average_raw(const int *samples, size_t count, int *average)
+{
+    if (samples == NULL || average == NULL || count < 16) {
+        return false;
+    }
+
+    int64_t sum = 0;
+    for (size_t i = 0; i < count; ++i) {
+        if (samples[i] < 0 || samples[i] > 4095) {
+            return false;
+        }
+        sum += samples[i];
+    }
+
+    *average = (int)((sum + (int64_t)(count / 2)) / (int64_t)count);
+    return true;
+}
+
 int16_t sccp_index_mille_from_mv(uint16_t mv, const sccp_calibration_t *cal)
 {
     if (!sccp_calibration_is_valid(cal)) {
