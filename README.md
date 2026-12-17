@@ -28,11 +28,11 @@ Oficina de Integração 2 · Engenharia de Computação · UTFPR · Prof. Wagner
 | Requisito | Estado | O que falta para o aceite |
 |---|---|---|
 | **RI-01 — SCADA e mapa Modbus** | Parcial: SCADA-LTS em Docker, mapa v1 importado e leituras verificadas com o simulador. | Repetir a configuração limpa e validar com ESP32; fixar digests se exigido pelo aceite. |
-| **RI-02 — Telas do SCADA** | Visão básica criada; roteiros de tendências, diagnóstico e parâmetros versionados. | Sinótico completo, capturas/tendências, alarmes/eventos e revisão visual. |
-| **RI-03 — Alarmes** | Cenários de timeout, relógio, luz, temperaturas e perda de comunicação testados no simulador/SCADA. | Alarmes individuais por bits, reconhecimento persistente e evidências finais. |
-| **RI-04 — OPC UA** | Servidor Python implementado; leitura autenticada e `SolicitarIrrigacao` testados localmente. | Polling/espaço completo, Sign & Encrypt, cliente externo industrial e validação UaExpert/Elipse. |
+| **RI-02 — Telas do SCADA** | Sinótico (`GV_SCCP_SINOTICO`) e WatchLists (`WL_SCCP_AMBIENTE`, `WL_SCCP_ATUADORES`) adicionados em `sccp-v1.json`. | Importar/validar visualmente no SCADA-LTS, capturas/evidências finais. |
+| **RI-03 — Alarmes** | Cenários testados no simulador/SCADA; detector `URGENT` em `DP_SCCP_IR_002` adicionado em `sccp-v1.json`. | Alarmes individuais por bits, reconhecimento persistente e evidências finais. |
+| **RI-04 — OPC UA** | Servidor Python com leitura autenticada, `SolicitarIrrigacao` e `Sign & Encrypt` (`Basic256Sha256`) com certificado X.509. | Cliente externo industrial e validação UaExpert/Elipse. |
 | **RI-05 — MQTT** | Bridge Python implementado: telemetria 5 s, estado retained, eventos e ACL/anônimo recusado validados localmente. | Integração final pela arquitetura aprovada, schemas ponta a ponta e ensaio completo. |
-| **RI-06 — Dashboard** | Dashboard HTTP/SSE próprio implementado; Node-RED customizado contém pacotes Dashboard 2.0, mas fluxo visual não está concluído. | Fechar dashboard específico do requisito, celular e atualização ≤5 s. |
+| **RI-06 — Dashboard** | Dashboard HTTP/SSE próprio e fluxo visual do **Dashboard 2.0** no Node-RED (`flows.json`) concluídos via MQTT (5 s). | Validação visual em celular e evidências finais. |
 | **RI-07 — Histórico** | Serviço SQLite/CSV implementado e persistência curta validada. | Executar ensaio de 24 h e provar lacunas ≤15 s, exceto falhas registradas. |
 | **RI-08 — Simulador** | Implementado e testado com cenários normais e de alarmes. | Demonstrar equivalência com ESP32 real. |
 | **RI-09 — Segundo cliente OPC UA** | Roteiro de evidência publicado; teste próprio com cliente Python registrado. | Executar com Elipse E3 ou outro cliente OPC UA industrial externo e anexar evidências. |
