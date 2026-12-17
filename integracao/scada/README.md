@@ -85,7 +85,9 @@ $env:SCCP_SIMULATOR_SCENARIO = "nivel-baixo"
 docker compose -f integracao/scada/docker-compose.yml up -d --build
 ```
 
-Valores aceitos: `normal`, `solo-secando`, `nivel-baixo` e `sensor-falho`.
+Valores aceitos: `normal`, `solo-secando`, `nivel-baixo`, `sensor-falho`,
+`timeout-bomba`, `relogio-invalido`, `luz-nao-confirmada`,
+`temperatura-alta` e `temperatura-baixa`.
 Para voltar ao cenário padrão, remova a variável do ambiente antes de subir o
 Compose novamente.
 

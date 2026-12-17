@@ -78,6 +78,29 @@ def test_drying_scenario_decreases_soil_index_over_time():
     assert later < first
 
 
+def test_alarm_scenarios_set_their_contract_bits_and_values():
+    model = SccpSimulator(boot_id=1, started_at=100.0)
+
+    pump_timeout = model.tick("timeout-bomba", monotonic_now=100.0)
+    assert pump_timeout[2] & (1 << 4)
+
+    invalid_clock = model.tick("relogio-invalido", monotonic_now=101.0)
+    assert invalid_clock[25] == 0
+    assert invalid_clock[2] & (1 << 5)
+
+    invalid_light = model.tick("luz-nao-confirmada", monotonic_now=102.0)
+    assert invalid_light[18] == 2
+    assert invalid_light[2] & (1 << 7)
+
+    high_temperature = model.tick("temperatura-alta", monotonic_now=103.0)
+    assert high_temperature[15] == 4100
+    assert high_temperature[2] & (1 << 8)
+
+    low_temperature = model.tick("temperatura-baixa", monotonic_now=104.0)
+    assert low_temperature[15] == 500
+    assert low_temperature[2] & (1 << 9)
+
+
 def test_configuration_requires_complete_valid_block_and_is_atomic():
     model = SccpSimulator(boot_id=1, started_at=0.0)
     valid = [

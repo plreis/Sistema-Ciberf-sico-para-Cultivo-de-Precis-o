@@ -135,7 +135,18 @@ class SccpSimulator:
         monotonic_now: float | None = None,
         utc_now: float | None = None,
     ) -> list[int]:
-        if scenario not in {"normal", "solo-secando", "nivel-baixo", "sensor-falho"}:
+        alarm_scenarios = {
+            "normal",
+            "solo-secando",
+            "nivel-baixo",
+            "sensor-falho",
+            "timeout-bomba",
+            "relogio-invalido",
+            "luz-nao-confirmada",
+            "temperatura-alta",
+            "temperatura-baixa",
+        }
+        if scenario not in alarm_scenarios:
             raise ValueError(f"Cenário desconhecido: {scenario}")
 
         now = time.monotonic() if monotonic_now is None else monotonic_now
@@ -148,6 +159,9 @@ class SccpSimulator:
                     self._set_output(actuator, False)
 
             alarms = 0
+            self.ir[15] = 2290
+            self.ir[18] = 1
+            self.ir[25] = 1
             self.ir[19] = 2 if scenario == "nivel-baixo" else 1
             if self.ir[19] == 2:
                 alarms |= 1 << 3
@@ -164,6 +178,23 @@ class SccpSimulator:
                 self.ir[8] = 420
                 self.ir[9] = 1
                 self._last_valid_soil_at = now
+
+            if scenario == "timeout-bomba":
+                alarms |= 1 << 4
+                self._set_output(1, False)
+            elif scenario == "relogio-invalido":
+                alarms |= 1 << 5
+                self.ir[25] = 0
+            elif scenario == "luz-nao-confirmada":
+                alarms |= 1 << 7
+                self.ir[18] = 2
+            elif scenario == "temperatura-alta":
+                alarms |= 1 << 8
+                self.ir[15] = 4100
+            elif scenario == "temperatura-baixa":
+                alarms |= 1 << 9
+                self.ir[15] = 500
+
             if self.ir[9] == 1:
                 self.ir[7] = 2500 - round(self.ir[8] * 1.5)
                 self.ir[6] = round(self.ir[7] * 4095 / 3300)
@@ -172,7 +203,6 @@ class SccpSimulator:
             self.ir[22] = min(0xFFFF, int(now - self._last_valid_soil_at))
             self.ir[23] = 0
             self.ir[24] = 0
-            self.ir[25] = 1
             self._write_u32(self.ir, 26, utc)
             self._write_u32(self.ir, 28, elapsed)
             self._write_u32(self.ir, 30, elapsed)

@@ -24,7 +24,9 @@ O servidor escuta por padrão em `127.0.0.1:502`, Unit ID `1`. Para acesso do
 SCADA em outra máquina ou container, informe explicitamente uma interface da
 LAN, por exemplo `--host 0.0.0.0`, e mantenha a porta restrita à rede local.
 
-Cenários disponíveis: `normal`, `solo-secando`, `nivel-baixo` e `sensor-falho`.
+Cenários disponíveis: `normal`, `solo-secando`, `nivel-baixo`, `sensor-falho`,
+`timeout-bomba`, `relogio-invalido`, `luz-nao-confirmada`,
+`temperatura-alta` e `temperatura-baixa`.
 O mapa é validado contra `docs/arquitetura/mapa_modbus_v1.csv` antes de iniciar.
 Os testes do modelo rodam sem ESP32:
 

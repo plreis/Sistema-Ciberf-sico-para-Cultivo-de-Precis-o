@@ -114,7 +114,17 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--scenario",
-        choices=["normal", "solo-secando", "nivel-baixo", "sensor-falho"],
+        choices=[
+            "normal",
+            "solo-secando",
+            "nivel-baixo",
+            "sensor-falho",
+            "timeout-bomba",
+            "relogio-invalido",
+            "luz-nao-confirmada",
+            "temperatura-alta",
+            "temperatura-baixa",
+        ],
         default=os.environ.get("SCCP_SIMULATOR_SCENARIO", "normal"),
     )
     return parser.parse_args(argv)
