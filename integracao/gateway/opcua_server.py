@@ -36,6 +36,26 @@ async def main() -> None:
     server = Server(user_manager=PasswordUserManager())
     await server.init()
     server.set_endpoint(OPC_ENDPOINT)
+    cert_path = os.getenv("SCCP_OPC_CERT_PATH", "/tmp/opcua_cert.pem")
+    key_path = os.getenv("SCCP_OPC_KEY_PATH", "/tmp/opcua_key.pem")
+    if not (os.path.exists(cert_path) and os.path.exists(key_path)):
+        import subprocess
+        subprocess.run(
+            [
+                "openssl", "req", "-x509", "-newkey", "rsa:2048",
+                "-keyout", key_path, "-out", cert_path,
+                "-days", "365", "-nodes", "-subj", "/CN=sccp-opcua/O=UTFPR",
+            ],
+            check=False,
+            capture_output=True,
+        )
+    if os.path.exists(cert_path) and os.path.exists(key_path):
+        await server.load_certificate(cert_path)
+        await server.load_private_key(key_path)
+        server.set_security_policy([
+            ua.SecurityPolicyType.Basic256Sha256_SignAndEncrypt,
+            ua.SecurityPolicyType.NoSecurity,
+        ])
     await server.register_namespace("urn:utfpr:sccp:v1")
 
     objects = server.nodes.objects
