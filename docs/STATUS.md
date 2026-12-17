@@ -1,10 +1,10 @@
-# Status do projeto — 16/12/2026
+# Status do projeto — 17/12/2026
 
 ## Estado do código
 
-- Firmware: `app_main` desliga as saídas antes da inicialização. RF-01 em andamento: ADC1_CH6 com 16 amostras, conversão `adc_cali` line fitting, calibração de dois pontos carregada da NVS e qualidade de amostra; atualização da calibração depende do bloco Modbus (RF-11).
-- Integração: RI-08 em implementação com modelo de registradores, cenários e testes; servidor ainda precisa ser executado/validado. SCADA e gateway continuam como bases iniciais.
-- O colega confirmou execução da branch anterior no ESP32; a nova alteração de RF-01 ainda não foi compilada nem testada no dispositivo.
+- Firmware: `app_main` desliga as saídas antes da inicialização. O núcleo puro de configuração/calibração/VPD está no repositório e há testes unitários iniciais; partes do firmware ainda dependem de validação no ESP32.
+- Integração: o simulador Modbus v1, os cenários e os testes de contrato estão no repositório. A configuração do SCADA-LTS foi importada e validada com o simulador; o gateway continua como base inicial.
+- A PR #24 foi concluída e incorporada à `main` no commit `cd00b17`.
 - O núcleo físico e os ensaios F/I/A ainda exigem bancada, sensores, ESP32 e notebook.
 
 | Frente | Situação | Próximo passo |
@@ -13,10 +13,25 @@
 | Etapa IV (plano de negócios, BMC, Lean Canvas) | PDF pronto em `entregas/etapa_iv/` | Revisão dos três → envio |
 | Etapas I e II | Envio não comprovado | Conferir comprovantes no Moodle |
 | Requisitos e contratos | v1 publicados (`docs/requisitos`, `docs/arquitetura`) | Leitura e aceite por Vitor e Marcos |
-| Firmware | RF-01 em implementação; build desta alteração pendente | Validar RF-01 no ESP32 e seguir RF-02..15 |
+| Firmware | Núcleo puro e testes iniciais presentes; validação física parcial | Validar a versão atual no ESP32 e seguir RF-02..15 |
 | Hardware | Pinagem v1 e Wokwi prontos; montagem real pendente | Compras (`LISTA_MATERIAIS.md`) + checklist PINAGEM §5 |
-| SCADA / OPC UA / MQTT | Contratos prontos; nada implementado | Simulador (RI-08) → SCADA (RI-01) |
+| Simulador / SCADA | Simulador v1 e cenários implementados; mapa de 73 pontos versionado e importado no SCADA, com 62 pontos habilitados e 11 HR somente de escrita desabilitados | Completar telas e alarmes (RI-02/RI-03) e repetir o aceite com ESP32 ou ambiente limpo |
+| OPC UA / MQTT / dashboard / histórico | Arquivos de configuração e base inicial presentes; fluxo ponta a ponta não concluído | Implementar, integrar e validar RI-04..RI-07 |
 | IA | Requisitos e métricas definidos | Depende do histórico (RI-07) |
+
+## Integração industrial
+
+| Requisito | Estado atual | Falta para aceite |
+|---|---|---|
+| **RI-01 — SCADA e mapa Modbus** | Parcial: SCADA-LTS em Docker, mapa v1 importado e leituras verificadas com o simulador. | Ambiente limpo/reprodutível e validação do mesmo procedimento com ESP32; fixar digests das imagens, se o aceite exigir. |
+| **RI-02 — Telas do SCADA** | Pendente. | Sinótico, tendências, alarmes/eventos, parâmetros com escrita segura por bloco e confirmação e diagnóstico. |
+| **RI-03 — Alarmes** | Parcial: cenários `nivel-baixo` e `sensor-falho` testados; detectores gerais/qualidade do solo validados no ambiente local. | Provocar, registrar e reconhecer os demais alarmes previstos, incluindo perda de comunicação por mais de 5 s. |
+| **RI-04 — OPC UA** | Pendente; gateway é uma base inicial. | Polling Modbus a 1 s, servidor OPC UA, qualidade/`SourceTimestamp`, método de comando e autenticação. |
+| **RI-05 — MQTT** | Pendente; arquivos de Mosquitto/ACL presentes, publicação ponta a ponta não concluída. | Telemetria a 5 s, estado retained, alarmes por evento, validação pelo JSON Schema e rejeição de cliente anônimo. |
+| **RI-06 — Dashboard** | Pendente. | Indicadores, gráfico de 24 h, alarmes e atualização em até 5 s. |
+| **RI-07 — Histórico** | Pendente. | SQLite, exportação CSV e 24 h sem lacunas maiores que 15 s, exceto falhas registradas. |
+| **RI-08 — Simulador** | Implementado e testado no repositório, com cenários `normal`, `solo-secando`, `nivel-baixo` e `sensor-falho`. | Demonstrar equivalência com o ESP32 físico, trocando apenas o IP/dispositivo. |
+| **RI-09 — Segundo cliente OPC UA** | Pendente. | Evidência com Elipse E3 Demo ou outro cliente OPC UA justificado. |
 
 ## Decisões pendentes (Pedro / professor)
 
@@ -26,5 +41,5 @@
 
 ## Riscos ativos
 
-- Bomba ainda alimentada pela fonte de 19 V na bancada antiga: **não usar** até montar o buck de 9 V (ADR 0005).
+- Bomba alimentada pela fonte de 19 V na bancada antiga: **não usar** até montar o buck de 9 V (ADR 0005).
 - Caminho com acentos quebra o build do ESP-IDF: clonar em `~/sccp`.
