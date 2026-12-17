@@ -41,6 +41,26 @@ SCADA. Inicie o SCADA antes do gateway. O host Modbus configurado no fluxo é
 - OPC UA: `opc.tcp://localhost:4840/sccp`.
 - Dashboard: configure o nó HTTP/Dashboard no Node-RED com acesso local.
 
+## OPC UA
+
+O serviço `opcua` expõe `opc.tcp://localhost:4840/sccp`, lê o Modbus a cada
+1 s e publica um subconjunto inicial do endereço descrito no contrato. O método
+`SCCP/Metodos/SolicitarIrrigacao(duracao_s)` monta o bloco de comando 32–38.
+
+A autenticação de usuário está ativada para `operador`; a fase atual usa
+UsernameToken sem criptografia de transporte e o projeto ainda não atingiu
+Sign & Encrypt (expansão RX/segurança posterior). Acesso anônimo é recusado.
+
+Defina `SCCP_OPC_OPERATOR_PASSWORD` junto com as senhas MQTT antes de iniciar:
+
+```powershell
+$env:SCCP_OPC_OPERATOR_PASSWORD = "<senha OPC UA>"
+docker compose -f integracao/gateway/docker-compose.yml up -d --build opcua
+```
+
+Esta implementação não substitui a configuração/validação de um cliente
+industrial completo nem demonstra RI-09.
+
 Para usar um ESP32 físico, altere `tcpHost` no fluxo para o endereço IP da LAN
 e mantenha o gateway na mesma rede alcançável. Configure as credenciais dentro
 do próprio Node-RED; não as versione.

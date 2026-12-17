@@ -26,7 +26,6 @@ services:
       - mosquitto
     ports:
       - "1880:1880"
-      - "4840:4840"
     environment:
       - TZ=America/Sao_Paulo
     volumes:
@@ -50,6 +49,24 @@ services:
       SCCP_MQTT_PORT: "1883"
       SCCP_MQTT_USERNAME: gateway
       SCCP_MQTT_PASSWORD: ${SCCP_MQTT_GATEWAY_PASSWORD:?Defina a senha gateway}
+    networks:
+      - default
+      - sccp_internal
+
+  opcua:
+    build:
+      context: ../..
+      dockerfile: integracao/gateway/Dockerfile.opcua
+    restart: unless-stopped
+    depends_on:
+      - bridge
+    ports:
+      - "4840:4840"
+    environment:
+      SCCP_MODBUS_HOST: modbus-simulator
+      SCCP_MODBUS_PORT: "502"
+      SCCP_OPC_ENDPOINT: opc.tcp://0.0.0.0:4840/sccp
+      SCCP_OPC_OPERATOR_PASSWORD: ${SCCP_OPC_OPERATOR_PASSWORD:?Defina a senha OPC UA}
     networks:
       - default
       - sccp_internal
