@@ -1,0 +1,13 @@
+{
+  "name": "sccp-gateway",
+  "version": "1.0.0",
+  "description": "Gateway SCCP Modbus, OPC UA, MQTT e dashboard",
+  "private": true,
+  "dependencies": {
+    "node-red": "4.1.2",
+    "node-red-contrib-modbus": "5.43.0",
+    "node-red-contrib-opcua": "0.2.376",
+    "@flowfuse/node-red-dashboard": "1.26.0",
+    "node-red-node-sqlite": "1.1.1"
+  }
+}

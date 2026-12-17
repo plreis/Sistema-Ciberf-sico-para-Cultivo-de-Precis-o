@@ -1,0 +1,13 @@
+user gateway
+topic readwrite sccp/v1/#
+
+user dashboard
+topic read sccp/v1/#
+
+user ia
+topic read sccp/v1/utfpr/zona01/telemetria
+topic write sccp/v1/utfpr/zona01/ia/#
+
+user operador
+topic read sccp/v1/#
+topic write sccp/v1/utfpr/zona01/cmd

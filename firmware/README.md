@@ -1,6 +1,6 @@
 # Firmware SCCP (ESP-IDF v6.1)
 
-**Estado atual (baseline, 18/11/2026):** firmware de bancada com 3 tarefas FreeRTOS: leitura (sonda GPIO34 e potenciômetro GPIO32, média de 16 amostras), controle manual da bomba por PWM (GPIO25) e telemetria serial. **Ainda não atende os requisitos v1** e é o ponto de partida do Vitor.
+**Estado atual (16/12/2026):** RF-01 iniciado: `app_main` desliga GPIO25/27/33 antes de qualquer outra inicialização; a sonda no ADC1_CH6 é lida com média de 16 amostras, convertida para mV via `adc_cali` line fitting e normalizada pela calibração de dois pontos carregada da NVS (`sccp/soil_dry_mv`, `sccp/soil_wet_mv`, `sccp/soil_cal_id`). Sem calibração válida, a qualidade é `SEM_CALIBRACAO`; em falha de aquisição/calibração ADC, a qualidade é `ERRO` e a última amostra numérica é mantida. A amostragem usa período de 1 s. A gravação/atualização da calibração pelo bloco Modbus ainda depende do RF-11.
 
 Requisitos a implementar: [REQUISITOS §2](../docs/requisitos/REQUISITOS.md#2-firmware-do-esp32--responsável-vitor). Estrutura-alvo (ver Etapa III §6.1):
 

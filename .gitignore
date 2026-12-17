@@ -22,6 +22,7 @@ node_modules/
 *.pem
 *.key
 secrets*
+integracao/gateway/passwd
 # Material de terceiros / Moodle (não redistribuir; manter só localmente)
 Curso_*
 *Moodle*

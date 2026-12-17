@@ -1,4 +1,11 @@
-# Status do projeto — 18/11/2026
+# Status do projeto — 16/12/2026
+
+## Estado do código
+
+- Firmware: `app_main` desliga as saídas antes da inicialização. RF-01 em andamento: ADC1_CH6 com 16 amostras, conversão `adc_cali` line fitting, calibração de dois pontos carregada da NVS e qualidade de amostra; atualização da calibração depende do bloco Modbus (RF-11).
+- Integração: RI-08 em implementação com modelo de registradores, cenários e testes; servidor ainda precisa ser executado/validado. SCADA e gateway continuam como bases iniciais.
+- O colega confirmou execução da branch anterior no ESP32; a nova alteração de RF-01 ainda não foi compilada nem testada no dispositivo.
+- O núcleo físico e os ensaios F/I/A ainda exigem bancada, sensores, ESP32 e notebook.
 
 | Frente | Situação | Próximo passo |
 |---|---|---|
@@ -6,7 +13,7 @@
 | Etapa IV (plano de negócios, BMC, Lean Canvas) | PDF pronto em `entregas/etapa_iv/` | Revisão dos três → envio |
 | Etapas I e II | Envio não comprovado | Conferir comprovantes no Moodle |
 | Requisitos e contratos | v1 publicados (`docs/requisitos`, `docs/arquitetura`) | Leitura e aceite por Vitor e Marcos |
-| Firmware | Baseline de bancada compila (ESP-IDF v6.1, 0 warnings) | Issues de firmware (RF-xx) |
+| Firmware | RF-01 em implementação; build desta alteração pendente | Validar RF-01 no ESP32 e seguir RF-02..15 |
 | Hardware | Pinagem v1 e Wokwi prontos; montagem real pendente | Compras (`LISTA_MATERIAIS.md`) + checklist PINAGEM §5 |
 | SCADA / OPC UA / MQTT | Contratos prontos; nada implementado | Simulador (RI-08) → SCADA (RI-01) |
 | IA | Requisitos e métricas definidos | Depende do histórico (RI-07) |

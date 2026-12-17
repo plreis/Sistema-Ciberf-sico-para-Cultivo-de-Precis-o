@@ -10,3 +10,24 @@ Requisitos: [REQUISITOS §3](../docs/requisitos/REQUISITOS.md#3-integração-ind
 | `testes/` | Testes de contrato (cliente pymodbus contra simulador/ESP32), validação do JSON Schema e roteiros I01..I09 | I01..I09 |
 
 Ordem sugerida: simulador → SCADA lendo o simulador (Conceito B, marco M2) → gateway OPC UA → MQTT + dashboard + histórico (M3).
+
+## RI-08 — simulador Modbus
+
+Instale as dependências no ambiente Python 3.11+ do projeto:
+
+```bash
+python -m pip install -r integracao/requirements.txt
+python -m integracao.simulador.simulador --scenario normal
+```
+
+O servidor escuta por padrão em `127.0.0.1:502`, Unit ID `1`. Para acesso do
+SCADA em outra máquina ou container, informe explicitamente uma interface da
+LAN, por exemplo `--host 0.0.0.0`, e mantenha a porta restrita à rede local.
+
+Cenários disponíveis: `normal`, `solo-secando`, `nivel-baixo` e `sensor-falho`.
+O mapa é validado contra `docs/arquitetura/mapa_modbus_v1.csv` antes de iniciar.
+Os testes do modelo rodam sem ESP32:
+
+```bash
+python -m pytest integracao/testes
+```
