@@ -37,9 +37,10 @@ SCADA. Inicie o SCADA antes do gateway. O host Modbus configurado no fluxo é
 ## Serviços
 
 - MQTT: porta `1883`, somente LAN, usuários definidos por ACL.
-- Node-RED: `http://localhost:1880`.
+- Node-RED: `http://localhost:1880`; imagem própria Node.js 22 com pacotes
+  Dashboard 2.0, Modbus, OPC UA e SQLite instalados.
 - OPC UA: `opc.tcp://localhost:4840/sccp`.
-- Dashboard: configure o nó HTTP/Dashboard no Node-RED com acesso local.
+- Dashboard próprio de referência: `http://localhost:1889`.
 
 ## OPC UA
 
@@ -88,6 +89,12 @@ gráfico do solo.
 Esta implementação atende a uma demonstração funcional do dashboard, mas não
 usa os nós Dashboard 2.0 do Node-RED; RI-06 ainda exige integração/validação
 formal do dashboard solicitado no repositório.
+
+A imagem Node-RED foi atualizada para Node.js 22 e inclui os pacotes
+`@flowfuse/node-red-dashboard`, `node-red-contrib-modbus`,
+`node-red-contrib-opcua` e `node-red-node-sqlite`. Os fluxos visuais Dashboard
+2.0 ainda não estão montados/exportados; o dashboard HTTP/SSE acima é uma
+implementação inicial separada.
 
 ## Histórico
 

@@ -21,21 +21,21 @@ Oficina de Integração 2 · Engenharia de Computação · UTFPR · Prof. Wagner
 | Frente | Entregue | Ainda falta / depende de ambiente físico |
 |---|---|---|
 | **Vitor — firmware** | Núcleo puro de configuração/calibração/VPD; saída segura no reset; RF-01 em andamento (16 amostras ADC, conversão `adc_cali`, leitura da calibração NVS e qualidade); testes unitários iniciais | Gravação da calibração (RF-11/14), validação no ESP32 dessa versão, RF-02..15, servidor Modbus, OLED e Wi-Fi |
-| **Marcos — integração** | Simulador Modbus v1 implementado e testado; SCADA-LTS em Docker com os 73 pontos do mapa (62 habilitados e 11 registradores somente de escrita desabilitados); alarmes gerais e de qualidade do solo testados | Ver o estado detalhado de RI-01..RI-09 abaixo; validação com o ESP32 físico ainda depende da bancada |
+| **Marcos — integração** | Simulador Modbus v1 e cenários testados; SCADA-LTS em Docker com mapa importado; bridge MQTT/bridge Python, servidor OPC UA, histórico SQLite/CSV e dashboard HTTP/SSE implementados parcialmente; Node-RED personalizado com pacotes de Dashboard 2.0, Modbus, OPC UA e SQLite | Aceite ponta a ponta, ESP32 físico, telas detalhadas do SCADA, Dashboard 2.0/Node-RED visual e ensaios prolongados ainda dependem da validação; ver RI-01..RI-09 abaixo |
 
 ### Integração industrial — estado detalhado
 
 | Requisito | Estado | O que falta para o aceite |
 |---|---|---|
-| **RI-01 — SCADA e mapa Modbus** | Parcial: SCADA-LTS está ativo, mapa v1 importado e leituras verificadas com o simulador. | Repetir a configuração a partir de uma instalação limpa e validar a troca do simulador pelo ESP32 quando houver hardware. |
-| **RI-02 — Telas do SCADA** | Pendente. | Criar e revisar o sinótico, tendências, alarmes/eventos, parâmetros com escrita segura por bloco e confirmação, e diagnóstico. |
-| **RI-03 — Alarmes** | Parcial: `nivel-baixo` acionou o alarme geral e `sensor-falho` acionou o detector de qualidade inválida. | Completar o aceite com registro e reconhecimento desses eventos; provocar e validar timeout da bomba, relógio inválido, luz não confirmada, temperatura fora da faixa e perda de comunicação por mais de 5 s. |
-| **RI-04 — OPC UA** | Pendente; o fluxo Node-RED ainda é um esqueleto. | Implementar polling Modbus, espaço de endereços, qualidade/`SourceTimestamp` e método de comando autenticado; validar leitura, assinatura e rejeição de acesso anônimo. |
-| **RI-05 — MQTT** | Pendente; há arquivos de configuração inicial, mas não o fluxo de publicação validado. | Implementar telemetria, estado e alarmes com autenticação/ACL; validar mensagens pelo JSON Schema e rejeitar clientes anônimos. |
-| **RI-06 — Dashboard** | Pendente. | Criar dashboard somente leitura com indicadores, gráfico de 24 h e alarmes; verificar acesso local e atualização em até 5 s. |
-| **RI-07 — Histórico** | Pendente. | Persistir telemetria em SQLite, exportar CSV e verificar 24 h de dados sem lacunas maiores que 15 s, exceto falhas registradas. |
-| **RI-08 — Simulador** | Implementado e testado: cenários `normal`, `solo-secando`, `nivel-baixo` e `sensor-falho`; 13 testes de integração passaram. | Validar que o comportamento é equivalente ao ESP32 real, alterando apenas o endereço do dispositivo. |
-| **RI-09 — Segundo cliente OPC UA** | Pendente. | Demonstrar a interoperabilidade com Elipse E3 Demo ou outro cliente OPC UA justificado e guardar as evidências da sessão. |
+| **RI-01 — SCADA e mapa Modbus** | Parcial: SCADA-LTS em Docker, mapa v1 importado e leituras verificadas com o simulador. | Repetir a configuração limpa e validar com ESP32; fixar digests se exigido pelo aceite. |
+| **RI-02 — Telas do SCADA** | Visão básica criada; roteiros de tendências, diagnóstico e parâmetros versionados. | Sinótico completo, capturas/tendências, alarmes/eventos e revisão visual. |
+| **RI-03 — Alarmes** | Cenários de timeout, relógio, luz, temperaturas e perda de comunicação testados no simulador/SCADA. | Alarmes individuais por bits, reconhecimento persistente e evidências finais. |
+| **RI-04 — OPC UA** | Servidor Python implementado; leitura autenticada e `SolicitarIrrigacao` testados localmente. | Polling/espaço completo, Sign & Encrypt, cliente externo industrial e validação UaExpert/Elipse. |
+| **RI-05 — MQTT** | Bridge Python implementado: telemetria 5 s, estado retained, eventos e ACL/anônimo recusado validados localmente. | Integração final pela arquitetura aprovada, schemas ponta a ponta e ensaio completo. |
+| **RI-06 — Dashboard** | Dashboard HTTP/SSE próprio implementado; Node-RED customizado contém pacotes Dashboard 2.0, mas fluxo visual não está concluído. | Fechar dashboard específico do requisito, celular e atualização ≤5 s. |
+| **RI-07 — Histórico** | Serviço SQLite/CSV implementado e persistência curta validada. | Executar ensaio de 24 h e provar lacunas ≤15 s, exceto falhas registradas. |
+| **RI-08 — Simulador** | Implementado e testado com cenários normais e de alarmes. | Demonstrar equivalência com ESP32 real. |
+| **RI-09 — Segundo cliente OPC UA** | Roteiro de evidência publicado; teste próprio com cliente Python registrado. | Executar com Elipse E3 ou outro cliente OPC UA industrial externo e anexar evidências. |
 
 Comandos rápidos:
 
