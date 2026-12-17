@@ -71,6 +71,26 @@ services:
       - default
       - sccp_internal
 
+  history:
+    build:
+      context: ../..
+      dockerfile: integracao/gateway/Dockerfile.history
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    environment:
+      SCCP_MQTT_HOST: mosquitto
+      SCCP_MQTT_PORT: "1883"
+      SCCP_MQTT_USERNAME: gateway
+      SCCP_MQTT_PASSWORD: ${SCCP_MQTT_GATEWAY_PASSWORD:?Defina a senha gateway}
+      SCCP_HISTORY_DIR: /data
+      SCCP_HISTORY_EXPORT_SECONDS: "60"
+    volumes:
+      - gateway_data:/data
+    networks:
+      - default
+      - sccp_internal
+
 volumes:
   mosquitto_data:
   gateway_data:

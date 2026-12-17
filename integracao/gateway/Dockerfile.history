@@ -1,0 +1,10 @@
+FROM python:3.12-slim
+
+WORKDIR /opt/sccp
+
+COPY integracao/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+COPY integracao/ /opt/sccp/integracao/
+
+CMD ["python", "-m", "integracao.gateway.history"]

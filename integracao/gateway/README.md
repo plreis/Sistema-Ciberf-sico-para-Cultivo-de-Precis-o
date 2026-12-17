@@ -77,3 +77,15 @@ Exemplo de assinatura com usuário autorizado:
 docker exec gateway-mosquitto-1 mosquitto_sub -h localhost \
   -t 'sccp/v1/utfpr/zona01/#' -u dashboard -P "<senha dashboard>" -v
 ```
+
+## Histórico
+
+O serviço `history` assina a telemetria MQTT com o usuário autenticado `gateway`,
+grava os registros em `/data/sccp_history.sqlite` e atualiza
+`/data/sccp_history.csv` a cada 60 s. Os arquivos ficam no volume Docker
+`gateway_data`.
+
+O critério I08 de 24 h (sem lacuna maior que 15 s) é um ensaio operacional:
+deve ser executado com o stack ligado por 24 h e os logs devem registrar
+interrupções simuladas/observadas. Uma execução curta valida a persistência,
+mas não substitui o ensaio prolongado.

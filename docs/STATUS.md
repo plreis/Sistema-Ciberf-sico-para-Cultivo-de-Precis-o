@@ -16,7 +16,7 @@
 | Firmware | Núcleo puro e testes iniciais presentes; validação física parcial | Validar a versão atual no ESP32 e seguir RF-02..15 |
 | Hardware | Pinagem v1 e Wokwi prontos; montagem real pendente | Compras (`LISTA_MATERIAIS.md`) + checklist PINAGEM §5 |
 | Simulador / SCADA | Simulador v1 e cenários implementados; mapa de 73 pontos versionado e importado no SCADA, com 62 pontos habilitados e 11 HR somente de escrita desabilitados | Completar telas e alarmes (RI-02/RI-03) e repetir o aceite com ESP32 ou ambiente limpo |
-| OPC UA / MQTT / dashboard / histórico | Arquivos de configuração e base inicial presentes; fluxo ponta a ponta não concluído | Implementar, integrar e validar RI-04..RI-07 |
+| OPC UA / MQTT / dashboard / histórico | MQTT/OPC UA e histórico têm implementações iniciais; dashboard não concluído | Validar ponta a ponta, executar I08 e concluir RI-06/RI-09 |
 | IA | Requisitos e métricas definidos | Depende do histórico (RI-07) |
 
 ## Integração industrial
@@ -29,7 +29,7 @@
 | **RI-04 — OPC UA** | Pendente; gateway é uma base inicial. | Polling Modbus a 1 s, servidor OPC UA, qualidade/`SourceTimestamp`, método de comando e autenticação. |
 | **RI-05 — MQTT** | Pendente; arquivos de Mosquitto/ACL presentes, publicação ponta a ponta não concluída. | Telemetria a 5 s, estado retained, alarmes por evento, validação pelo JSON Schema e rejeição de cliente anônimo. |
 | **RI-06 — Dashboard** | Pendente. | Indicadores, gráfico de 24 h, alarmes e atualização em até 5 s. |
-| **RI-07 — Histórico** | Pendente. | SQLite, exportação CSV e 24 h sem lacunas maiores que 15 s, exceto falhas registradas. |
+| **RI-07 — Histórico** | Implementação inicial: serviço assina MQTT, grava SQLite e exporta CSV; persistência validada por execução curta. | Executar o ensaio de 24 h e comprovar ausência de lacunas maiores que 15 s, exceto falhas registradas. |
 | **RI-08 — Simulador** | Implementado e testado no repositório, com cenários `normal`, `solo-secando`, `nivel-baixo` e `sensor-falho`. | Demonstrar equivalência com o ESP32 físico, trocando apenas o IP/dispositivo. |
 | **RI-09 — Segundo cliente OPC UA** | Pendente. | Evidência com Elipse E3 Demo ou outro cliente OPC UA justificado. |
 
