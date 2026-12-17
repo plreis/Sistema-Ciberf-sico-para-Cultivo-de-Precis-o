@@ -28,7 +28,7 @@
 | **RI-03 — Alarmes** | Parcial: cenários `nivel-baixo` e `sensor-falho` testados; detectores gerais/qualidade do solo validados no ambiente local. | Provocar, registrar e reconhecer os demais alarmes previstos, incluindo perda de comunicação por mais de 5 s. |
 | **RI-04 — OPC UA** | Pendente; gateway é uma base inicial. | Polling Modbus a 1 s, servidor OPC UA, qualidade/`SourceTimestamp`, método de comando e autenticação. |
 | **RI-05 — MQTT** | Pendente; arquivos de Mosquitto/ACL presentes, publicação ponta a ponta não concluída. | Telemetria a 5 s, estado retained, alarmes por evento, validação pelo JSON Schema e rejeição de cliente anônimo. |
-| **RI-06 — Dashboard** | Pendente. | Indicadores, gráfico de 24 h, alarmes e atualização em até 5 s. |
+| **RI-06 — Dashboard** | Implementação inicial somente leitura em HTTP/SSE (`:1889`) com indicadores, alarmes e gráfico local do solo; não usa Dashboard 2.0 do Node-RED. | Integrar ao Node-RED Dashboard 2.0 ou obter aceite do dashboard equivalente, validar 24 h e atualização em até 5 s pelo celular. |
 | **RI-07 — Histórico** | Implementação inicial: serviço assina MQTT, grava SQLite e exporta CSV; persistência validada por execução curta. | Executar o ensaio de 24 h e comprovar ausência de lacunas maiores que 15 s, exceto falhas registradas. |
 | **RI-08 — Simulador** | Implementado e testado no repositório, com cenários `normal`, `solo-secando`, `nivel-baixo` e `sensor-falho`. | Demonstrar equivalência com o ESP32 físico, trocando apenas o IP/dispositivo. |
 | **RI-09 — Segundo cliente OPC UA** | Pendente. | Evidência com Elipse E3 Demo ou outro cliente OPC UA justificado. |

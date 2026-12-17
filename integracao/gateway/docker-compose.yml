@@ -91,6 +91,25 @@ services:
       - default
       - sccp_internal
 
+  dashboard:
+    build:
+      context: ../..
+      dockerfile: integracao/gateway/Dockerfile.dashboard
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    ports:
+      - "1889:1889"
+    environment:
+      SCCP_MQTT_HOST: mosquitto
+      SCCP_MQTT_PORT: "1883"
+      SCCP_MQTT_USERNAME: dashboard
+      SCCP_MQTT_PASSWORD: ${SCCP_MQTT_DASHBOARD_PASSWORD:?Defina a senha dashboard}
+      SCCP_DASHBOARD_PORT: "1889"
+    networks:
+      - default
+      - sccp_internal
+
 volumes:
   mosquitto_data:
   gateway_data:

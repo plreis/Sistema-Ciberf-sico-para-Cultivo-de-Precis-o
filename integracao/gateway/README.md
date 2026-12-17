@@ -78,6 +78,17 @@ docker exec gateway-mosquitto-1 mosquitto_sub -h localhost \
   -t 'sccp/v1/utfpr/zona01/#' -u dashboard -P "<senha dashboard>" -v
 ```
 
+## Dashboard
+
+O serviço `dashboard` é uma interface somente leitura em `http://localhost:1889`,
+assina telemetria MQTT autenticada e atualiza indicadores e alarmes via
+Server-Sent Events. Ele também mantém uma janela local de até 24 h para o
+gráfico do solo.
+
+Esta implementação atende a uma demonstração funcional do dashboard, mas não
+usa os nós Dashboard 2.0 do Node-RED; RI-06 ainda exige integração/validação
+formal do dashboard solicitado no repositório.
+
 ## Histórico
 
 O serviço `history` assina a telemetria MQTT com o usuário autenticado `gateway`,
