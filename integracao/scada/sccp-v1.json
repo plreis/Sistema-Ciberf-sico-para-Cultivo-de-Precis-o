@@ -896,7 +896,17 @@
         "slaveMonitor": false,
         "socketMonitor": false
       },
-      "eventDetectors": [],
+      "eventDetectors": [
+        {
+          "xid": "PED_LIGHT_INVALID",
+          "type": "HIGH_LIMIT",
+          "alarmLevel": "URGENT",
+          "limit": 1,
+          "durationType": "SECONDS",
+          "duration": 0,
+          "alias": "Luz nao confirmada/qualidade invalida"
+        }
+      ],
       "engineeringUnits": "",
       "purgeStrategy": "PERIOD",
       "chartColour": null,
@@ -942,7 +952,17 @@
         "slaveMonitor": false,
         "socketMonitor": false
       },
-      "eventDetectors": [],
+      "eventDetectors": [
+        {
+          "xid": "PED_LEVEL_LOW",
+          "type": "HIGH_LIMIT",
+          "alarmLevel": "URGENT",
+          "limit": 1,
+          "durationType": "SECONDS",
+          "duration": 0,
+          "alias": "Nivel baixo"
+        }
+      ],
       "engineeringUnits": "",
       "purgeStrategy": "PERIOD",
       "chartColour": null,
@@ -1218,7 +1238,17 @@
         "slaveMonitor": false,
         "socketMonitor": false
       },
-      "eventDetectors": [],
+      "eventDetectors": [
+        {
+          "xid": "PED_CLOCK_INVALID",
+          "type": "LOW_LIMIT",
+          "alarmLevel": "URGENT",
+          "limit": 1,
+          "durationType": "SECONDS",
+          "duration": 0,
+          "alias": "Relogio invalido"
+        }
+      ],
       "engineeringUnits": "",
       "purgeStrategy": "PERIOD",
       "chartColour": null,

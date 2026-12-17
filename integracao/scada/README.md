@@ -34,6 +34,42 @@ pontos permanecem não graváveis pelo SCADA. As gravações do protocolo exigem
 blocos completos via FC16; não habilite escrita individual antes de
 implementar uma integração que preserve essa atomicidade.
 
+## Cobertura atual de alarmes (RI-03)
+
+O JSON versionado inclui os seguintes detectores de pontos:
+
+| Condição | Fonte | Detector atual |
+|---|---|---|
+| Qualquer alarme do controlador | `alarms` | valor acima de `0` |
+| Qualidade do solo inválida | `soil_q` | valor acima de `1` |
+| Nível baixo | `level` | valor acima de `1` (`2 = BAIXO`) |
+| Relógio inválido | `clock_valid` | valor abaixo de `1` |
+| Luz não confirmada/qualidade inválida | `light_q` | valor acima de `1` |
+| Timeout da bomba, temperatura e outros bits | `alarms` | cobertura geral pelo campo de bits; não há separação individual apenas por detectores simples de limite |
+| Perda de comunicação (>5 s) | fonte Modbus IP | alarmes da fonte configurados no `dataSources`; ajustar o nível/prazo de comunicação no SCADA e validar a resposta |
+
+Os bits individuais de `alarms` devem ser separados por lógica ou scripting
+composto no SCADA para distinguir timeout da bomba, luz não confirmada,
+temperatura alta/baixa e outros eventos. Os nomes de alarmes individuais não
+devem ser considerados concluídos apenas pela detecção geral do registrador
+`alarms`. Os cenários `nivel-baixo` e `sensor-falho` podem ser usados para
+validação local; os demais cenários precisam ser implementados no simulador ou
+provocados na bancada.
+
+## Telas previstas (RI-02)
+
+O repositório não contém ainda uma exportação de visuais gráficos do SCADA.
+Para o aceite visual, montar no SCADA e registrar evidências de:
+
+- **Sinótico:** estados, valores e qualidade de solo, ar, substrato, nível,
+  saídas e comunicação.
+- **Tendências:** solo, temperatura, umidade relativa, VPD e saídas.
+- **Alarmes e eventos:** histórico, reconhecimento e estado ativo.
+- **Parâmetros:** confirmação antes de escrita e escrita por bloco completo.
+- **Diagnóstico:** idade das amostras, boot ID, comunicação e último comando.
+
+Qualidade ruim deve ser destacada e não apresentada como valor normal.
+
 O simulador não publica a porta `502` no host: ele fica acessível apenas aos
 serviços do mesmo Compose. O MySQL do SCADA também fica restrito à rede interna
 e persiste seus dados no volume `scada_db_data`. A senha root `root` configurada
