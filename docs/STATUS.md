@@ -31,7 +31,7 @@
 | **RI-06 — Dashboard** | Implementação inicial somente leitura em HTTP/SSE (`:1889`) com indicadores, alarmes e gráfico local do solo; não usa Dashboard 2.0 do Node-RED. | Integrar ao Node-RED Dashboard 2.0 ou obter aceite do dashboard equivalente, validar 24 h e atualização em até 5 s pelo celular. |
 | **RI-07 — Histórico** | Implementação inicial: serviço assina MQTT, grava SQLite e exporta CSV; persistência validada por execução curta. | Executar o ensaio de 24 h e comprovar ausência de lacunas maiores que 15 s, exceto falhas registradas. |
 | **RI-08 — Simulador** | Implementado e testado no repositório, com cenários `normal`, `solo-secando`, `nivel-baixo` e `sensor-falho`. | Demonstrar equivalência com o ESP32 físico, trocando apenas o IP/dispositivo. |
-| **RI-09 — Segundo cliente OPC UA** | Pendente. | Evidência com Elipse E3 Demo ou outro cliente OPC UA justificado. |
+| **RI-09 — Segundo cliente OPC UA** | Servidor próprio implementado e testado com cliente Python asyncua; roteiros/evidências preparados em `docs/evidencias/RI09_OPC_UA.md`. | Evidência com Elipse E3 Demo ou outro cliente OPC UA industrial externo. |
 
 ## Decisões pendentes (Pedro / professor)
 
