@@ -13,12 +13,21 @@ mosquitto_passwd passwd ia
 mosquitto_passwd passwd operador
 ```
 
-2. Mantenha `passwd` fora do Git.
+2. Defina senhas temporárias/locais em variáveis de ambiente; não as coloque
+   no Compose nem no Git:
+
+```bash
+$env:SCCP_MQTT_GATEWAY_PASSWORD = "<senha gateway>"
+$env:SCCP_MQTT_DASHBOARD_PASSWORD = "<senha dashboard>"
+$env:SCCP_MQTT_IA_PASSWORD = "<senha ia>"
+$env:SCCP_MQTT_OPERADOR_PASSWORD = "<senha operador>"
+```
+
 3. Inicie os serviços:
 
 ```bash
 docker compose -f integracao/scada/docker-compose.yml up -d
-docker compose -f integracao/gateway/docker-compose.yml up -d
+docker compose -f integracao/gateway/docker-compose.yml up -d --build
 ```
 
 O gateway usa a rede Docker externa `sccp_internal`, criada pelo stack do
@@ -38,5 +47,13 @@ do próprio Node-RED; não as versione.
 
 O tradutor MQTT puro `telemetry.py` converte um snapshot de 42 registradores IR
 no payload versionado e é coberto por testes contra `telemetria.schema.json`.
-Ele ainda não é publicado automaticamente pelo fluxo Node-RED; essa integração
-ponta a ponta permanece pendente.
+O serviço `bridge` lê o simulador/ESP32 a cada 1 s e publica telemetria a cada
+5 s, estado retained e eventos de alarme no Mosquitto autenticado. A integração
+com Node-RED/OPC UA permanece separada e não deve ser considerada concluída.
+
+Exemplo de assinatura com usuário autorizado:
+
+```bash
+docker exec gateway-mosquitto-1 mosquitto_sub -h localhost \
+  -t 'sccp/v1/utfpr/zona01/#' -u dashboard -P "<senha dashboard>" -v
+```

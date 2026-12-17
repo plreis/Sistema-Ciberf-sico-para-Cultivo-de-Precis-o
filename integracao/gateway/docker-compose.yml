@@ -7,8 +7,17 @@ services:
     volumes:
       - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
       - ./acl:/mosquitto/config/acl:ro
-      - ./passwd:/mosquitto/config/passwd:ro
+      - ./init_mosquitto.sh:/init_mosquitto.sh:ro
       - mosquitto_data:/mosquitto/data
+    entrypoint: ["/init_mosquitto.sh"]
+    environment:
+      SCCP_MQTT_GATEWAY_PASSWORD: ${SCCP_MQTT_GATEWAY_PASSWORD:?Defina a senha gateway}
+      SCCP_MQTT_DASHBOARD_PASSWORD: ${SCCP_MQTT_DASHBOARD_PASSWORD:?Defina a senha dashboard}
+      SCCP_MQTT_IA_PASSWORD: ${SCCP_MQTT_IA_PASSWORD:?Defina a senha ia}
+      SCCP_MQTT_OPERADOR_PASSWORD: ${SCCP_MQTT_OPERADOR_PASSWORD:?Defina a senha operador}
+    networks:
+      - default
+      - sccp_internal
 
   node-red:
     image: nodered/node-red:4.1.2
@@ -23,6 +32,24 @@ services:
     volumes:
       - ./flows.json:/data/flows.json
       - gateway_data:/data
+    networks:
+      - default
+      - sccp_internal
+
+  bridge:
+    build:
+      context: ../..
+      dockerfile: integracao/gateway/Dockerfile.bridge
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    environment:
+      SCCP_MODBUS_HOST: modbus-simulator
+      SCCP_MODBUS_PORT: "502"
+      SCCP_MQTT_HOST: mosquitto
+      SCCP_MQTT_PORT: "1883"
+      SCCP_MQTT_USERNAME: gateway
+      SCCP_MQTT_PASSWORD: ${SCCP_MQTT_GATEWAY_PASSWORD:?Defina a senha gateway}
     networks:
       - default
       - sccp_internal
