@@ -23,7 +23,14 @@ services:
     volumes:
       - ./flows.json:/data/flows.json
       - gateway_data:/data
+    networks:
+      - default
+      - sccp_internal
 
 volumes:
   mosquitto_data:
   gateway_data:
+
+networks:
+  sccp_internal:
+    external: true

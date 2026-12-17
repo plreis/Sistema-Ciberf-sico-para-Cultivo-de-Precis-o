@@ -32,6 +32,8 @@ services:
       SCCP_SIMULATOR_SCENARIO: ${SCCP_SIMULATOR_SCENARIO:-normal}
     expose:
       - "502"
+    networks:
+      - sccp_internal
 
   scadalts:
     image: scadalts/scadalts:v2.7.8
@@ -44,6 +46,9 @@ services:
         condition: service_started
     ports:
       - "127.0.0.1:8080:8080"
+    networks:
+      - default
+      - sccp_internal
     environment:
       - JAVA_OPTS=-Xmx512m
     command:
@@ -58,3 +63,7 @@ services:
 
 volumes:
   scada_db_data:
+
+networks:
+  sccp_internal:
+    name: sccp_internal

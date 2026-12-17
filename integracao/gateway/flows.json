@@ -16,7 +16,7 @@
     "queueCommands": true,
     "unit_id": 1,
     "dataType": "InputRegister",
-    "tcpHost": "127.0.0.1",
+    "tcpHost": "modbus-simulator",
     "tcpPort": "502",
     "tcpType": "DEFAULT",
     "tcpReconnectTime": "1000"

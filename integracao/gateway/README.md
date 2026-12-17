@@ -17,8 +17,13 @@ mosquitto_passwd passwd operador
 3. Inicie os serviços:
 
 ```bash
-docker compose up -d
+docker compose -f integracao/scada/docker-compose.yml up -d
+docker compose -f integracao/gateway/docker-compose.yml up -d
 ```
+
+O gateway usa a rede Docker externa `sccp_internal`, criada pelo stack do
+SCADA. Inicie o SCADA antes do gateway. O host Modbus configurado no fluxo é
+`modbus-simulator`.
 
 ## Serviços
 
@@ -27,5 +32,11 @@ docker compose up -d
 - OPC UA: `opc.tcp://localhost:4840/sccp`.
 - Dashboard: configure o nó HTTP/Dashboard no Node-RED com acesso local.
 
-Antes do aceite, substitua `tcpHost: 127.0.0.1` no fluxo pelo IP do ESP32 ou
-simulador e configure as credenciais dentro do próprio Node-RED.
+Para usar um ESP32 físico, altere `tcpHost` no fluxo para o endereço IP da LAN
+e mantenha o gateway na mesma rede alcançável. Configure as credenciais dentro
+do próprio Node-RED; não as versione.
+
+O tradutor MQTT puro `telemetry.py` converte um snapshot de 42 registradores IR
+no payload versionado e é coberto por testes contra `telemetria.schema.json`.
+Ele ainda não é publicado automaticamente pelo fluxo Node-RED; essa integração
+ponta a ponta permanece pendente.
