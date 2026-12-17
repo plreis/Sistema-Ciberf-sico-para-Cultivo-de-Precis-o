@@ -1,0 +1,12 @@
+FROM nodered/node-red:4.1.2-22-minimal
+
+USER root
+
+COPY integracao/gateway/package.json /data/package.json
+COPY integracao/gateway/entrypoint.nodered.sh /sccp-entrypoint.sh
+USER root
+RUN chmod 755 /sccp-entrypoint.sh
+
+ENTRYPOINT ["/sccp-entrypoint.sh"]
+
+USER node-red
