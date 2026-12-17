@@ -24,7 +24,7 @@
 | Requisito | Estado atual | Falta para aceite |
 |---|---|---|
 | **RI-01 — SCADA e mapa Modbus** | Parcial: SCADA-LTS em Docker, mapa v1 importado e leituras verificadas com o simulador. | Ambiente limpo/reprodutível e validação do mesmo procedimento com ESP32; fixar digests das imagens, se o aceite exigir. |
-| **RI-02 — Telas do SCADA** | Pendente. | Sinótico, tendências, alarmes/eventos, parâmetros com escrita segura por bloco e confirmação e diagnóstico. |
+| **RI-02 — Telas do SCADA** | Visão básica criada no ambiente local; roteiro detalhado de tendências, diagnóstico e parâmetros versionado em `docs/evidencias/RI02_SCADA.md`. | Sinótico completo, capturas/tendências, alarmes/eventos, parâmetros seguros por bloco e revisão visual. |
 | **RI-03 — Alarmes** | Parcial: cenários `nivel-baixo` e `sensor-falho` testados; detectores gerais/qualidade do solo validados no ambiente local. | Provocar, registrar e reconhecer os demais alarmes previstos, incluindo perda de comunicação por mais de 5 s. |
 | **RI-04 — OPC UA** | Pendente; gateway é uma base inicial. | Polling Modbus a 1 s, servidor OPC UA, qualidade/`SourceTimestamp`, método de comando e autenticação. |
 | **RI-05 — MQTT** | Pendente; arquivos de Mosquitto/ACL presentes, publicação ponta a ponta não concluída. | Telemetria a 5 s, estado retained, alarmes por evento, validação pelo JSON Schema e rejeição de cliente anônimo. |

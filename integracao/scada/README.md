@@ -70,6 +70,11 @@ Para o aceite visual, montar no SCADA e registrar evidências de:
 
 Qualidade ruim deve ser destacada e não apresentada como valor normal.
 
+O roteiro detalhado de tendências, diagnóstico, parâmetros e evidências está em
+[docs/evidencias/RI02_SCADA.md](../../docs/evidencias/RI02_SCADA.md). A escrita
+de parâmetros não deve ser feita ponto a ponto nos HR write-only; o SCADA/gateway
+precisa montar e confirmar o bloco completo conforme o contrato.
+
 O simulador não publica a porta `502` no host: ele fica acessível apenas aos
 serviços do mesmo Compose. O MySQL do SCADA também fica restrito à rede interna
 e persiste seus dados no volume `scada_db_data`. A senha root `root` configurada
