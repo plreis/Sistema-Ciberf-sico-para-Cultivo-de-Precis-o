@@ -13,7 +13,7 @@
 | Etapa IV (plano de negócios, BMC, Lean Canvas) | PDF pronto em `entregas/etapa_iv/` | Revisão dos três → envio |
 | Etapas I e II | Envio não comprovado | Conferir comprovantes no Moodle |
 | Requisitos e contratos | v1 publicados (`docs/requisitos`, `docs/arquitetura`) | Leitura e aceite por Vitor e Marcos |
-| Firmware | Núcleo puro e testes iniciais presentes; validação física parcial | Validar a versão atual no ESP32 e seguir RF-02..15 |
+| Firmware | Núcleo puro e testes iniciais presentes; RF-01 parcial no código e saída segura no reset. RF-02..15 têm estado detalhado em `firmware/README.md`. | ESP-IDF/compilador não disponíveis nesta sessão; validar a versão atual no ESP32 e seguir RF-02..15 |
 | Hardware | Pinagem v1 e Wokwi prontos; montagem real pendente | Compras (`LISTA_MATERIAIS.md`) + checklist PINAGEM §5 |
 | Simulador / SCADA | Simulador v1 e cenários implementados; mapa de 73 pontos versionado e importado no SCADA, com 62 pontos habilitados e 11 HR somente de escrita desabilitados | Completar telas e alarmes (RI-02/RI-03) e repetir o aceite com ESP32 ou ambiente limpo |
 | OPC UA / MQTT / dashboard / histórico | MQTT/OPC UA e histórico têm implementações iniciais; dashboard não concluído | Validar ponta a ponta, executar I08 e concluir RI-06/RI-09 |
